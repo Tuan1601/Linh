@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tạp chí Hồn Việt — Văn xuôi Việt Nam sau 1975</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #faf6ee;
+      --bg-card: #fffdf8;
+      --bg-muted: #f2eadc;
+      --bg-quote: #f7f0e4;
+      --text-main: #231f1c;
+      --text-soft: #595048;
+      --text-muted: #84786c;
+      --accent: #8b2635;
+      --accent-dark: #681824;
+      --gold: #a67c37;
+      --slate: #435759;
+      --border: #e5dac7;
+      --shadow: 0 10px 30px rgba(45, 32, 18, 0.07);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lora', Georgia, serif;
+      --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --base-size: 17px;
+      --radius: 12px;
+    }
+
+    [data-theme="light"] {
+      --bg-page: #ffffff;
+      --bg-card: #fcfcfc;
+      --bg-muted: #f3f4f6;
+      --bg-quote: #f8f6f2;
+      --text-main: #1f2937;
+      --text-soft: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    [data-theme="night"] {
+      --bg-page: #181512;
+      --bg-card: #211d19;
+      --bg-muted: #2a241f;
+      --bg-quote: #26201b;
+      --text-main: #ebe3d5;
+      --text-soft: #c7bba8;
+      --text-muted: #988b79;
+      --accent: #d46a7a;
+      --accent-dark: #e68a98;
+      --gold: #d4aa5d;
+      --slate: #89a5a8;
+      --border: #383028;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: var(--base-size);
+      line-height: 1.82;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading progress bar */
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Top utility bar */
+    .utility-bar {
+      background: var(--bg-muted);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 20px;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .utility-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .issue-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .utility-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ctrl-btn:hover,
+    .ctrl-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Masthead */
+    .masthead {
+      text-align: center;
+      padding: 36px 20px 26px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top, rgba(166, 124, 55, 0.09), transparent 70%);
+    }
+
+    .masthead-kicker {
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .masthead-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      line-height: 1.08;
+    }
+
+    .masthead-subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      color: var(--text-soft);
+      margin-top: 8px;
+    }
+
+    .masthead-ornament {
+      margin-top: 14px;
+      color: var(--gold);
+      font-size: 15px;
+      letter-spacing: 0.4em;
+    }
+
+    /* Sticky Navigation */
+    .main-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(250, 246, 238, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--border);
+    }
+
+    [data-theme="light"] .main-nav-wrap {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    [data-theme="night"] .main-nav-wrap {
+      background: rgba(24, 21, 18, 0.94);
+    }
+
+    .main-nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      padding: 0 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .main-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 13px 16px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--text-soft);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--accent);
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Banner on Home */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+    }
+
+    .hero-media {
+      position: relative;
+      min-height: 360px;
+      background: #2c241d;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-media-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 18px;
+      background: linear-gradient(transparent, rgba(18, 14, 10, 0.86));
+      color: #f6efe4;
+      font-family: var(--font-ui);
+      font-size: 12px;
+    }
+
+    .hero-body {
+      padding: 32px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-kicker {
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .hero-body h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.55rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .hero-body p {
+      color: var(--text-soft);
+      font-size: 0.97rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 20px;
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      width: fit-content;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Section Header */
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin: 34px 0 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading h3 {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-heading span {
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 36px;
+    }
+
+    .mag-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .mag-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(45, 32, 18, 0.11);
+    }
+
+    .mag-card-img {
+      height: 200px;
+      background: var(--bg-muted);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .mag-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .mag-card:hover .mag-card-img img {
+      transform: scale(1.04);
+    }
+
+    .mag-card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(24, 19, 15, 0.8);
+      color: #f9f3e8;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .mag-card-content {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .mag-card-content h4 {
+      font-family: var(--font-display);
+      font-size: 1.48rem;
+      line-height: 1.22;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .mag-card-content p {
+      font-size: 0.94rem;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .card-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Timeline */
+    .timeline-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .tl-item {
+      border-left: 3px solid var(--gold);
+      padding: 6px 12px;
+      background: var(--bg-muted);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .tl-year {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .tl-text {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Article Layout */
+    .article-shell {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .article-switcher {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pill-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill-btn.active,
+    .pill-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(22px, 4vw, 44px);
+      box-shadow: var(--shadow);
+      margin-bottom: 34px;
+    }
+
+    .article-header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-header h1,
+    .article-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      line-height: 1.18;
+      color: var(--text-main);
+      margin: 10px 0 12px;
+    }
+
+    .article-meta {
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Editorial Figures */
+    .article-figure {
+      margin: 24px 0 28px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-muted);
+    }
+
+    .article-figure img {
+      width: 100%;
+      max-height: 410px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .article-figure figcaption {
+      padding: 10px 16px;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Prose typography */
+    .prose h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: var(--accent);
+      margin: 30px 0 12px;
+      line-height: 1.25;
+      border-left: 4px solid var(--gold);
+      padding-left: 12px;
+    }
+
+    .prose h4 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--slate);
+      margin: 24px 0 10px;
+      font-weight: 700;
+    }
+
+    .prose p {
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    .prose p.dropcap::first-letter {
+      font-family: var(--font-display);
+      float: left;
+      font-size: 3.7rem;
+      line-height: 0.84;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .literary-quote {
+      background: var(--bg-quote);
+      border-left: 4px solid var(--accent);
+      padding: 18px 22px;
+      margin: 22px 0;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      color: var(--text-main);
+      position: relative;
+    }
+
+    .literary-quote cite {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* 5-part film structure grid */
+    .film-structure {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .film-step {
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .film-step strong {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .film-step span {
+      font-size: 0.89rem;
+      color: var(--text-soft);
+      line-height: 1.55;
+      display: block;
+    }
+
+    /* References box */
+    .ref-box {
+      margin-top: 30px;
+      padding: 20px 22px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .ref-box h4 {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .ref-box ul {
+      list-style: none;
+    }
+
+    .ref-box li {
+      margin-bottom: 8px;
+      color: var(--text-soft);
+      word-break: break-word;
+    }
+
+    .ref-box a {
+      color: var(--slate);
+      text-decoration: underline;
+    }
+
+    /* Author Portrait Banner */
+    .author-banner {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .author-monogram {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(139, 38, 53, 0.25);
+    }
+
+    .author-info h5 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--text-main);
+    }
+
+    .author-info p {
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      color: var(--text-soft);
+      margin: 2px 0 0;
+      text-align: left;
+    }
+
+    /* Back to top */
+    #back-to-top {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 950;
+    }
+
+    #back-to-top.show {
+      display: flex;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-muted);
+      text-align: center;
+      padding: 28px 20px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .site-footer strong {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-media {
+        min-height: 240px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .prose p {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body data-theme="parchment">
+  <div id="reading-progress"></div>
+
+  <!-- Utility Bar -->
+  <div class="utility-bar">
+    <div class="utility-left">
+      <span class="issue-badge">Số Chuyên Đề</span>
+      <span>Văn học Việt Nam sau năm 1975 — Đổi mới &amp; Khám phá thân phận con người</span>
+    </div>
+    <div class="utility-controls">
+      <button class="ctrl-btn" onclick="changeFontSize(-1)" title="Giảm cỡ chữ">A-</button>
+      <button class="ctrl-btn" onclick="changeFontSize(1)" title="Tăng cỡ chữ">A+</button>
+      <button class="ctrl-btn active" id="theme-parchment" onclick="setTheme('parchment')">Giấy cổ</button>
+      <button class="ctrl-btn" id="theme-light" onclick="setTheme('light')">Sáng</button>
+      <button class="ctrl-btn" id="theme-night" onclick="setTheme('night')">Đêm</button>
+    </div>
+  </div>
+
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="masthead-kicker">Chuyên Trang Nghiên Cứu &amp; Phê Bình Văn Học</div>
+    <h1 class="masthead-title">Tạp chí Hồn Việt</h1>
+    <p class="masthead-subtitle">“Văn học và cuộc đời là hai vòng tròn đồng tâm, mà tâm điểm chính là con người.”</p>
+    <div class="masthead-ornament">❦ &nbsp; ✦ &nbsp; ❦</div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-nav-wrap" aria-label="Chuyên mục chính">
+    <div class="main-nav">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">TRANG CHỦ</button>
+      <button class="nav-btn" data-tab="news" onclick="switchTab('news')">I. BẢN TIN VĂN XUÔI</button>
+      <button class="nav-btn" data-tab="criticism" onclick="switchTab('criticism')">II. PHÊ BÌNH VĂN HỌC</button>
+      <button class="nav-btn" data-tab="cinema" onclick="switchTab('cinema')">III. VĂN HỌC &amp; ĐIỆN ẢNH</button>
+      <button class="nav-btn" data-tab="authors" onclick="switchTab('authors')">IV. HIỆN TƯỢNG VĂN HỌC</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 0: TRANG CHỦ ==================== -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero-grid">
+        <div class="hero-media">
+          <img src="https://images.unsplash.com/photo-1680000352546-acaed833f4f2?auto=format&fit=crop&w=1400&q=80"
+            alt="Chiếc thuyền ngoài xa trong màn sương sớm" onerror="fallbackImg(this, 'Văn xuôi Việt Nam sau 1975')" />
+          <div class="hero-media-caption">Hình ảnh gợi cảm hứng từ “Chiếc thuyền ngoài xa” — Nguyễn Minh Châu (1987)
+          </div>
+        </div>
+        <div class="hero-body">
+          <div class="section-kicker">Lời Tòa Soạn</div>
+          <h2>Văn xuôi Việt Nam sau 1975: Cuộc trở về với thân phận con người</h2>
+          <p>
+            Văn học Việt Nam sau năm 1975 đánh dấu một giai đoạn chuyển mình quan trọng, gắn liền với những biến đổi sâu
+            sắc của đất nước và đời sống xã hội sau chiến tranh. Từ cảm hứng sử thi và tinh thần cộng đồng, văn xuôi đã
+            mở rộng biên độ phản ánh, hướng đến đời thường, số phận cá nhân và những góc khuất sâu thẳm trong tâm hồn
+            con người.
+          </p>
+          <button class="btn-primary" onclick="switchTab('news')">Đọc Bản Tin Chuyên Đề →</button>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-box">
+        <div class="section-kicker">Dòng Chảy Lịch Sử Văn Học</div>
+        <h3 style="font-family: var(--font-display); font-size: 1.7rem;">Những cột mốc định hình văn xuôi đương đại</h3>
+        <div class="timeline-grid">
+          <div class="tl-item">
+            <div class="tl-year">1975 – 1985</div>
+            <div class="tl-text">Giai đoạn chuyển tiếp: từ cảm hứng sử thi cộng đồng sang những trăn trở đạo đức – thế
+              sự đầu tiên (<em>Bến quê</em>, <em>Mùa lá rụng trong vườn</em>).</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">12 / 1986</div>
+            <div class="tl-text">Đại hội VI của Đảng với tinh thần “nhìn thẳng vào sự thật” mở đường cho công cuộc Đổi
+              mới văn học toàn diện.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1987</div>
+            <div class="tl-text">Năm bản lề: <em>Tướng về hưu</em> (Nguyễn Huy Thiệp), <em>Chiếc thuyền ngoài xa</em>
+              (Nguyễn Minh Châu), bản thảo <em>Nỗi buồn chiến tranh</em> (Bảo Ninh).</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2005 – 2010</div>
+            <div class="tl-text"><em>Cánh đồng bất tận</em> của Nguyễn Ngọc Tư ra đời (2005) và bước lên màn ảnh rộng
+              (2010) dưới bàn tay đạo diễn Nguyễn Phan Quang Bình.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">28 / 04 / 2016</div>
+            <div class="tl-text">Hội thảo quốc gia “Thế hệ nhà văn sau năm 1975: cuộc thoát xác khỏi mỹ học thời chiến”
+              tại Đại học Văn hóa.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Featured Categories -->
+      <div class="section-heading">
+        <h3>Bốn Chuyên Mục Trọng Tâm</h3>
+        <span>Khám phá toàn bộ chuyên đề</span>
+      </div>
+
+      <div class="cards-grid">
+        <article class="mag-card">
+          <div class="mag-card-img">
+            <img src="https://images.unsplash.com/photo-1733422919430-1d1c015bc31f?auto=format&fit=crop&w=1200&q=80"
+              alt="Bản tin văn xuôi sau 1975" onerror="fallbackImg(this, 'Bản tin văn xuôi sau 1975')" />
+            <span class="mag-card-tag">Chuyên mục I</span>
+          </div>
+          <div class="mag-card-content">
+            <h4>Bản tin văn xuôi sau 1975</h4>
+            <p>Từ Đại hội VI (12/1986), Hội thảo “Thế hệ nhà văn sau năm 1975” đến làn sóng dư luận quanh truyện ngắn
+              <em>Tướng về hưu</em> (1987) của Nguyễn Huy Thiệp.</p>
+            <button class="card-link" onclick="switchTab('news')">Xem bản tin chi tiết →</button>
+          </div>
+        </article>
+
+        <article class="mag-card">
+          <div class="mag-card-img">
+            <img src="https://images.unsplash.com/photo-1747114862874-798a61665f55?auto=format&fit=crop&w=1200&q=80"
+              alt="Phê bình văn học sau 1975" onerror="fallbackImg(this, 'Phê bình văn học')" />
+            <span class="mag-card-tag">Chuyên mục II</span>
+          </div>
+          <div class="mag-card-content">
+            <h4>Phê bình &amp; Nghiên cứu văn học</h4>
+            <p>Hai chuyên luận sâu về quan niệm con người trong <em>Nỗi buồn chiến tranh</em> (Bảo Ninh) và đổi mới điểm
+              nhìn trần thuật qua <em>Chiếc thuyền ngoài xa</em> &amp; <em>Cánh đồng bất tận</em>.</p>
+            <button class="card-link" onclick="switchTab('criticism')">Đọc chuyên luận phê bình →</button>
+          </div>
+        </article>
+
+        <article class="mag-card">
+          <div class="mag-card-img">
+            <img
+              src="https://plus.unsplash.com/premium_photo-1710961232986-36cead00da3c?auto=format&fit=crop&w=1200&q=80"
+              alt="Cánh đồng bất tận từ văn học đến điện ảnh" onerror="fallbackImg(this, 'Văn học & Điện ảnh')" />
+            <span class="mag-card-tag">Chuyên mục III</span>
+          </div>
+          <div class="mag-card-content">
+            <h4>Cánh đồng bất tận: Từ văn học đến điện ảnh</h4>
+            <p>Hành trình chuyển thể từ trang văn Nguyễn Ngọc Tư lên màn ảnh của đạo diễn Nguyễn Phan Quang Bình, kết
+              cấu 5 phần và diễn xuất ánh mắt của Lan Ngọc, Võ Thanh Hòa.</p>
+            <button class="card-link" onclick="switchTab('cinema')">Khám phá nghệ thuật chuyển thể →</button>
+          </div>
+        </article>
+
+        <article class="mag-card">
+          <div class="mag-card-img">
+            <img src="https://images.unsplash.com/photo-1543411789-1a67a2ac05c6?auto=format&fit=crop&w=1200&q=80"
+              alt="Hiện tượng văn học Nguyễn Minh Châu và Nguyễn Huy Thiệp"
+              onerror="fallbackImg(this, 'Hiện tượng văn học')" />
+            <span class="mag-card-tag">Chuyên mục IV</span>
+          </div>
+          <div class="mag-card-content">
+            <h4>Hiện tượng văn học trong lòng độc giả</h4>
+            <p>Chân dung hai cây bút tiên phong của văn xuôi đổi mới: Nguyễn Minh Châu – người đi tìm “hạt ngọc ẩn giấu”
+              và Nguyễn Huy Thiệp – người soi rọi những góc khuất nhân sinh.</p>
+            <button class="card-link" onclick="switchTab('authors')">Đọc chân dung nhà văn →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: BẢN TIN VĂN XUÔI SAU 1975 ==================== -->
+    <section id="tab-news" class="tab-panel">
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="section-kicker">I. Chuyên mục 1 — Bản tin văn xuôi sau 1975</div>
+            <h2>Những dấu mốc chuyển mình của văn xuôi Việt Nam thời kỳ Đổi mới</h2>
+            <div class="article-meta">
+              <span>Chuyên đề Lịch sử Văn học</span>
+              <span>•</span>
+              <span>Giai đoạn 1975 – Đương đại</span>
+            </div>
+          </header>
+
+          <figure class="article-figure">
+            <img src="https://images.unsplash.com/photo-1770977547014-b9134b6d7328?auto=format&fit=crop&w=1400&q=80"
+              alt="Không gian trầm lắng gợi suy tư văn chương hậu chiến"
+              onerror="fallbackImg(this, 'Bản tin văn xuôi sau 1975')" />
+            <figcaption>Văn học Việt Nam sau năm 1975 bước vào hành trình đổi mới tư duy nghệ thuật và mở rộng biên độ
+              phản ánh đời sống.</figcaption>
+          </figure>
+
+          <div class="prose">
+            <p class="dropcap">
+              Văn học Việt Nam sau năm 1975 đánh dấu một giai đoạn chuyển mình quan trọng, gắn liền với những biến đổi
+              sâu sắc của đất nước và đời sống xã hội sau chiến tranh. Nếu trước đó, văn học chủ yếu tập trung phản ánh
+              hiện thực đấu tranh cách mạng, đề cao cảm hứng sử thi và tinh thần cộng đồng thì văn học sau năm 1975, đặc
+              biệt là văn xuôi, đã mở rộng phạm vi phản ánh, hướng đến những vấn đề đời thường, số phận cá nhân và những
+              góc khuất trong đời sống con người. Sự chuyển biến này góp phần hình thành diện mạo mới cho nền văn học
+              dân tộc, đồng thời đặt ra yêu cầu nhìn nhận lại những quan niệm sáng tác từng chi phối văn học thời chiến.
+            </p>
+
+            <h3>Đại hội đại biểu toàn quốc lần thứ VI của Đảng (12/1986) – Bước ngoặt mở đầu công cuộc đổi mới văn học
+            </h3>
+            <p>
+              Diễn ra từ ngày 15 đến 18/12/1986, Đại hội VI của Đảng chính thức đề ra đường lối Đổi mới toàn diện đất
+              nước, tạo nên những chuyển biến quan trọng trong đời sống chính trị, xã hội và văn hóa. Đặc biệt, tinh
+              thần “nhìn thẳng vào sự thật, đánh giá đúng sự thật, nói rõ sự thật” đã góp phần thay đổi nhận thức về vai
+              trò của văn học trong việc phản ánh hiện thực. Theo PGS. Nguyễn Văn Long, từ năm 1986 đến đầu thập niên
+              1990, văn học Việt Nam bước vào thời kỳ đổi mới sôi nổi, mạnh mẽ, gắn liền với những tìm tòi về tư duy
+              nghệ thuật và cách tiếp cận đời sống.
+            </p>
+            <p>
+              Đối với văn xuôi, Đại hội VI tạo tiền đề tư tưởng để nhà văn mở rộng phạm vi phản ánh hiện thực, chuyển từ
+              cái nhìn chủ yếu mang tính sử thi sang khám phá đời sống thế sự, đời tư và số phận cá nhân. Những vấn đề
+              như bi kịch hậu chiến, sự biến đổi các giá trị đạo đức, những mâu thuẫn trong gia đình và sự phức tạp của
+              đời sống con người ngày càng được quan tâm. Sự chuyển biến này thể hiện qua các tác phẩm như <em>Thời xa
+                vắng</em> của Lê Lựu, <em>Tướng về hưu</em> của Nguyễn Huy Thiệp, <em>Bến không chồng</em> của Dương
+              Hướng… Có thể nói, Đại hội VI không trực tiếp tạo ra những tác phẩm cụ thể mà đã góp phần hình thành môi
+              trường tư tưởng thuận lợi, thúc đẩy quá trình đổi mới văn xuôi Việt Nam.
+            </p>
+
+            <h3>Hội thảo “Thế hệ nhà văn sau năm 1975”: Cuộc thoát xác khỏi mỹ học thời chiến</h3>
+            <p>
+              Một trong những sự kiện đáng chú ý góp phần nhìn nhận và đánh giá lại diện mạo văn học giai đoạn này là
+              Hội thảo <em>Thế hệ nhà văn sau năm 1975: cuộc thoát xác khỏi mỹ học thời chiến</em>, được tổ chức vào
+              sáng ngày 28/4/2016 tại Đại học Văn hóa. Hội thảo có sự tham gia của đông đảo nhà nghiên cứu, nhà phê
+              bình, nhà văn và nhà thơ trên cả nước. Đặc biệt, sự kiện có sự hiện diện của Bộ trưởng Bộ Văn hóa, Thể
+              thao và Du lịch Nguyễn Ngọc Thiện, ông đánh giá đây là một hội thảo có quy mô quốc gia, góp phần thúc đẩy
+              việc tìm kiếm những nhận thức mới về văn học Việt Nam.
+            </p>
+            <p>
+              Nội dung trọng tâm của hội thảo là nhận diện diện mạo, những đóng góp và sự khác biệt của thế hệ nhà văn
+              trưởng thành sau năm 1975 so với các thế hệ cầm bút trước đó. Trong đó, lĩnh vực văn xuôi nhận được nhiều
+              sự quan tâm với những gương mặt tiêu biểu như Nguyễn Huy Thiệp, Bảo Ninh, Phạm Thị Hoài, Hồ Anh Thái, Võ
+              Thị Hảo, Y Ban, Nguyễn Bình Phương, Thuận, Trần Thùy Mai, Tạ Duy Anh... Đây là những cây bút góp phần tạo
+              nên sự đa dạng trong cách tiếp cận hiện thực và phương thức thể hiện của văn xuôi Việt Nam đương đại.
+            </p>
+            <p>
+              Tại hội thảo, nhà phê bình Phạm Xuân Nguyên cũng nhấn mạnh vai trò của thế hệ nhà văn sau năm 1975 trong
+              việc tạo ra sự thay đổi về chất cho nền văn học. Ông đánh giá Nguyễn Huy Thiệp là một trong những đại diện
+              tiêu biểu, góp phần đưa đến cái nhìn mới về hiện thực và những quan niệm thẩm mỹ khác biệt. Bên cạnh đó,
+              Bảo Ninh và Phạm Thị Hoài cũng được nhắc đến như những gương mặt có đóng góp nổi bật cho sự vận động của
+              văn xuôi sau năm 1975.
+            </p>
+            <p>
+              Hội thảo “Thế hệ nhà văn sau năm 1975” vì thế có ý nghĩa quan trọng trong việc nhìn nhận lại tiến trình
+              vận động của văn học Việt Nam hiện đại. Đối với văn xuôi, sự kiện góp phần khẳng định bước chuyển từ cảm
+              hứng sử thi sang cảm hứng đời tư, từ cái nhìn thiên về cộng đồng sang sự quan tâm sâu sắc hơn đến cá nhân
+              và thân phận con người. Đồng thời, hội thảo cũng cho thấy những nỗ lực đổi mới trong cách viết, cách tiếp
+              cận hiện thực và khám phá chiều sâu tâm lí con người của các nhà văn sau năm 1975. Đây chính là một trong
+              những tiền đề quan trọng tạo nên diện mạo phong phú, đa dạng của văn xuôi Việt Nam đương đại.
+            </p>
+
+            <h3>Tướng về hưu (1987): Dấu mốc tạo nên bước ngoặt của văn xuôi thời kì Đổi mới</h3>
+            <p>
+              Quay thời gian trở về gần 40 năm trước, vào ngày 20 tháng 6 năm 1987, Nguyễn Huy Thiệp đã gây nên một làn
+              sóng dư luận lớn khi tác phẩm <em>Tướng về hưu</em> xuất hiện trên Tuần báo Văn nghệ. Lúc bấy giờ, Nguyễn
+              Huy Thiệp đã 37 tuổi, tức bằng tuổi nhân vật Thuần, con trai của tướng Thuấn trong truyện. Không một ai,
+              thậm chí cả Nguyễn Huy Thiệp cũng không lường trước được <em>Tướng về hưu</em> lại tạo nên một hiệu ứng dư
+              luận choáng váng trên văn đàn đến thế. Có lẽ từ đó, người ta bắt đầu dán nhãn “tài năng trẻ”, “hiện tượng”
+              cho ông.
+            </p>
+
+            <blockquote class="literary-quote">
+              “Năm 1986, cùng tắc biến, biến tắc thông. Ngày 15-12-1986, tại Đại hội Đảng toàn quốc lần thứ VI, Đảng
+              Cộng sản Việt Nam tuyên bố ‘đổi mới’. Bấy giờ tôi 36 tuổi, ‘tam thập nhi lập’, vừa tròn ba giáp. Hoàn cảnh
+              đất nước bấy giờ khá thê thảm. Mẹ tôi mất ngày 12-3-1987. Sau tang mẹ, tôi ngồi viết truyện Tướng về hưu.
+              Đám tang trong truyện y hệt đám tang mẹ tôi. Tôi gửi bản thảo truyện Tướng về hưu cho báo Văn Nghệ khoảng
+              tháng 4-1987. Biên tập viên bấy giờ là Ngô Ngọc Bội nhận bản thảo. Báo Văn Nghệ in truyện này ngày
+              20-6-1987 (gộp ba số 24, 25, 26 lại thành một số).”
+              <cite>— Nguyễn Huy Thiệp chia sẻ về bối cảnh ra đời tác phẩm</cite>
+            </blockquote>
+
+            <p>
+              <em>Tướng về hưu</em> khắc họa bi kịch cô đơn của ông Thuấn, một người lính, một vị chỉ huy mẫu mực, có
+              lối sống trong sạch, ngay thẳng, không vụ lợi. Thế nhưng, khi giã từ con đường binh nghiệp để trở về cuộc
+              sống đời thường, ông phải đối mặt với bao nhiêu bộn bề, ngang trái. Ông không thể hòa hợp với lối sống
+              thực dụng, dần trở thành người thừa, người xa lạ ngay trong chính gia đình mình. Sự nhàn rỗi sau khi về
+              hưu cùng những khác biệt trong quan niệm sống giữa các thành viên khiến ông ngày càng lạc lõng, bức bối.
+              Ông buồn lòng khi vợ bị tách biệt khỏi gia đình, sốc trước cảnh rau thai nhi trong nồi cám, khổ sở trước
+              sự dung tục của một đám cưới ngoại ô, ngán ngẩm trước việc con dâu ngoại tình và sự nhu nhược của con
+              trai. Ông nhận ra một sự thật cay đắng rằng: “Đàn ông thằng nào có tâm thì nhục... tâm càng lớn càng
+              nhục”. Sự cô đơn, lạc lõng của ông Thuấn xuất phát từ mâu thuẫn giữa lý tưởng cao đẹp một thời và sự thật
+              trần trụi của một thời đại mới. Giữa thế giới rối rắm, xấu xí, méo mó về nhân hình nhân tính, ông trở nên
+              hoang mang, choáng ngợp và không thể thích nghi. Ông quyết định trở lại chiến trường và hy sinh. Cuối
+              cùng, cái chết nơi chiến trường là sự giải thoát để ông trở về với lý tưởng và bản ngã thuần khiết.
+            </p>
+            <p>
+              Ngay từ khi ra mắt, <em>Tướng về hưu</em> đã gây xôn xao trong đời sống văn học và nhận được nhiều ý kiến
+              khác nhau. Có ý kiến đánh giá cao sự táo bạo của Nguyễn Huy Thiệp trong cách phản ánh hiện thực, đặc biệt
+              là việc đưa những vấn đề vốn ít được đề cập vào truyện ngắn. Thế nhưng, cũng có nhiều luồng ý kiến của độc
+              giả băn khoăn và e dè trước cách nhà văn thể hiện những mặt tiêu cực của con người và xã hội.
+            </p>
+            <p>
+              Trong một bài đăng báo QĐND ngày 28/1/1989 của Nguyễn Mạnh Đẩu về đôi điều cảm nhận sau khi đọc truyện và
+              xem phim <em>Tướng về hưu</em>, ông chia sẻ: “Tôi được biết, truyện ‘Tướng về hưu’ của Nguyễn Huy Thiệp
+              sau khi xuất hiện trên Tuần báo Văn nghệ một thời gian đã gây xôn xao trong đời sống văn học và trong dư
+              luận. Nhưng rồi điều đó cũng lắng dần. Đời sống còn biết bao việc đáng bàn. Gần đây phim Tướng về hưu ra
+              mắt lại gây ra những cuộc tranh luận khá mạnh. Người khen nhiều, nhưng người chê đâu có ít. Có người xem
+              truyện ‘Tướng về hưu’ như một ‘cái mốc’ đóng vào nền văn học Việt Nam, là sự tìm tòi, khám phá mới, mạnh
+              dạn phản ánh hiện thực với thủ pháp văn chương độc đáo, hấp dẫn. Ngược lại, có người cho rằng, thủ pháp
+              văn chương trong truyện không có gì mới. Chẳng qua là một lối viết quá cũ, có người đã từng viết cách đây
+              vài trăm năm, nay phục chế lại. Còn chủ đề tư tưởng, giá trị nhân văn là cái gì đáng nghi ngờ, nếu không
+              nói là có hại. Đây là sự tái hiện một kiểu văn học hiện thực những năm 30 - 40 của thế kỷ trước, chứ đích
+              thực không phải là văn học hiện thực xã hội chủ nghĩa. Thế mới biết, sự cảm thụ văn học không dễ thống
+              nhất.”
+            </p>
+
+            <blockquote class="literary-quote">
+              “Trong truyện ngắn Tướng về hưu, có những chi tiết đã làm cho người đọc rùng mình đến buồn nôn. Một trong
+              những chi tiết ấy là người ta nấu nhau thai nhi cho lợn ăn. Nguyễn Huy Thiệp đã ‘đâm một nhát dao’ xuyên
+              qua tim người đọc. Nhưng tôi nhìn thấy ông gục ngã đầu tiên. Ông là kẻ đi loan báo về một cái chết trong
+              đời sống nhân tính Việt. Ông là kẻ đau đớn, là kẻ rùng mình hoảng sợ trước tiên thì sau đó ông mới có thể
+              làm cho người đọc đau đớn, rùng mình và hoảng sợ.”
+              <cite>— Nhà văn Nguyễn Quang Thiều</cite>
+            </blockquote>
+
+            <p>
+              Một tác phẩm nghệ thuật sẽ tự nó vị nhân sinh mà chẳng cần ông nghệ sĩ ấy phải nhọc công đi tìm thị hiếu
+              của khán giả, khi mà tự trong người nghệ sĩ ấy đã nuôi dưỡng một cái nhìn sâu sắc về nhân sinh. Ngay lúc
+              ấy, nhân sinh tự tìm đến nhau để chia sẻ cùng một nỗi niềm.
+            </p>
+            <p>
+              Các ý kiến trái chiều không chỉ đến từ những người có chuyên môn, giạn dày trong nghiên cứu, <em>Tướng về
+                hưu</em> còn nhận được khá nhiều sự quan tâm của độc giả yêu văn chương. Một bạn độc giả tên Phương Nhi
+              chia sẻ trên nền tảng mạng xã hội: “Nguyễn Huy Thiệp không viết để răn dạy đạo đức, ông chỉ đơn giản viết
+              ra những sự thật để người đọc tự đối diện. Giữa một xã hội mà dòng chảy thực dụng đôi khi vẫn cuộn xiết
+              như bây giờ, làm sao để sống, để thích nghi mà không biến mình thành một cỗ máy sinh tồn lạnh lùng, có lẽ
+              cũng là một ‘trận chiến’ thời bình mà mỗi người phải tự mình bước qua.”
+            </p>
+            <p>
+              Có thể thấy rằng, khi cuốn sách này ra đời, hẳn Nguyễn Huy Thiệp cũng đã lường trước được những ý kiến, có
+              kẻ chê người khen, mà sự thật, đó là điều tất yếu, là quy luật của văn học từ bao đời nay. Một cuốn sách
+              được đánh giá hay hay dở đôi khi không xuất phát từ việc nó “chiều lòng” độc giả được hay không mà chính
+              nó để lại được những hoài nghi, trăn trở, câu hỏi còn bỏ ngỏ và thậm chí là tranh cãi. Để xoa dịu chính
+              “người bạn”, “người đồng nghiệp” và tin vào sự đón đọc và đánh giá của người tiếp nhận, sau khi <em>Tướng
+                về hưu</em> ra đời không lâu, trong một bài viết đăng vào tháng 9 - 1987, Hoàng Ngọc Hiến đã viết:
+              “Nguyễn Huy Thiệp là một tác giả trẻ. Một nhà văn trẻ lên đường. Tôi không chúc bạn thuận buồm xuôi gió.
+              Mong bạn được thử thách trong giông tố của công luận. Qua thử thách, bạn sẽ trưởng thành, sẽ tin hơn ở bản
+              thân mình và con đường mình đi, sẽ tin bạn bè và đồng chí hơn, càng tin hơn ở tương lai của văn học dân
+              tộc… Đất nước ta đang thức tỉnh và chuyển mình. Công chúng văn học đương chờ đợi ở bạn và các nhà văn trẻ
+              những tác phẩm chân thật và nhân bản, những tác phẩm sang trọng cả về tư tưởng và nghệ thuật.”
+            </p>
+            <p>
+              Như vậy, sự xuất hiện của <em>Tướng về hưu</em> như là một dấu mốc trong tiến trình đổi mới văn học Việt
+              Nam. Trong bài nghiên cứu <em>Nguyễn Huy Thiệp và bước ngoặt của văn học Việt Nam sau 1975</em>, nhà
+              nghiên cứu Lã Nguyên nhận định Nguyễn Minh Châu là người mở đường, còn Nguyễn Huy Thiệp là tác giả đầu
+              tiên tạo ra bước ngoặt quan trọng của tiến trình đổi mới văn học. Nhận định này cho thấy vị trí đáng kể
+              của Nguyễn Huy Thiệp trong sự chuyển biến của văn xuôi Việt Nam cuối thế kỉ XX.
+            </p>
+          </div>
+
+          <div class="ref-box">
+            <h4>Tài liệu tham khảo</h4>
+            <ul>
+              <li>[1] Di Ca. (2016). Thế hệ nhà văn sau 1975: cuộc thoát xác khỏi mỹ học thời chiến. VnExpress. <a
+                  href="https://vnexpress.net/the-he-nha-van-sau-1975-cuoc-thoat-xac-khoi-my-hoc-thoi-chien-3394741.html"
+                  target="_blank" rel="noopener">Liên kết</a></li>
+              <li>[2] Nguyễn Văn Long. (2020). Một số vấn đề cơ bản trong nghiên cứu lịch sử văn học Việt Nam giai đoạn
+                từ sau 1975. Khoa Ngữ văn – ĐHSP Hà Nội. <a
+                  href="https://nguvan.hnue.edu.vn/Nghi%C3%AAn-c%E1%BB%A9u/p/486" target="_blank" rel="noopener">Liên
+                  kết</a></li>
+              <li>[3] Lã Nguyên. (2020). Nguyễn Huy Thiệp và bước ngoặt của văn học Việt Nam sau 1975. Khoa Ngữ văn –
+                ĐHSP Hà Nội. <a
+                  href="https://nguvan.hnue.edu.vn/Nghi%C3%AAn-c%E1%BB%A9u/L%C3%AD-lu%E1%BA%ADn-v%C4%83n-h%E1%BB%8Dc/p/nguyen-huy-thiep-va-buoc-ngoat-cua-van-hoc-viet-nam-sau-1975-1030"
+                  target="_blank" rel="noopener">Liên kết</a></li>
+              <li>[4] Nguyễn Huy Thiệp. (2015). Nhà văn Nguyễn Huy Thiệp: Tôi viết truyện “Tướng về hưu”. Tuổi Trẻ
+                Online. <a
+                  href="https://cuoituan.tuoitre.vn/nha-van-nguyen-huy-thiep-toi-viet-truyen-tuong-ve-huu-757242.htm"
+                  target="_blank" rel="noopener">Liên kết</a></li>
+              <li>[5] Nguyễn Huy Thiệp. (2021). Tướng về hưu – Truyện ngắn Nguyễn Huy Thiệp. Hội Nhà văn Việt Nam. <a
+                  href="https://vanvn.vn/tuong-ve-huu-truyen-ngan-nguyen-huy-thiep/" target="_blank" rel="noopener">Liên
+                  kết</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PHÊ BÌNH VĂN HỌC ==================== -->
+    <section id="tab-criticism" class="tab-panel">
+      <div class="article-shell">
+        <div class="article-switcher">
+          <button class="pill-btn active" id="btn-crit-1" onclick="switchSubArticle('crit', 1)">Bài 1: Quan niệm con
+            người — Nỗi buồn chiến tranh</button>
+          <button class="pill-btn" id="btn-crit-2" onclick="switchSubArticle('crit', 2)">Bài 2: Đổi mới điểm nhìn trần
+            thuật</button>
+        </div>
+
+        <!-- Bài viết 1 -->
+        <article class="article-card" id="crit-1">
+          <header class="article-header">
+            <div class="section-kicker">II. Phê bình văn học — Bài viết 1</div>
+            <h2>Quan niệm con người trong văn xuôi Việt Nam sau 1975 qua tiểu thuyết <em>Nỗi buồn chiến tranh</em> – Bảo
+              Ninh</h2>
+            <div class="article-meta">
+              <span>Tác phẩm: Nỗi buồn chiến tranh (1987 / 1990)</span>
+              <span>•</span>
+              <span>Tác giả: Bảo Ninh</span>
+            </div>
+          </header>
+
+          <figure class="article-figure">
+            <img src="https://images.unsplash.com/photo-1733422919430-1d1c015bc31f?auto=format&fit=crop&w=1400&q=80"
+              alt="Rừng núi mờ sương gợi ký ức mặt trận B3 Tây Nguyên"
+              onerror="fallbackImg(this, 'Nỗi buồn chiến tranh - Bảo Ninh')" />
+            <figcaption>Không gian rừng núi mờ sương — nơi những ký ức mặt trận B3 Tây Nguyên trở đi trở lại trong tâm
+              thức nhân vật Kiên.</figcaption>
+          </figure>
+
+          <div class="prose">
+            <h3>1. Đặt vấn đề</h3>
+            <p class="dropcap">
+              Bảo Ninh, tên thật Hoàng Ấu Phương, sinh năm 1952, là nhà văn trưởng thành từ cuộc kháng chiến chống Mỹ,
+              từng trực tiếp chiến đấu tại mặt trận B3 Tây Nguyên. Những trải nghiệm từ chiến tranh trở thành chất liệu
+              quan trọng trong sáng tác của ông, đặc biệt là tiểu thuyết <em>Nỗi buồn chiến tranh</em>. Hoàn thành năm
+              1987, ban đầu mang tên <em>Thân phận của tình yêu</em> và xuất bản lần đầu năm 1990, tác phẩm được xem là
+              một trong những dấu mốc tiêu biểu của văn xuôi Việt Nam thời kì Đổi mới. Không dừng lại ở việc tái hiện
+              chiến tranh qua những chiến công và sự hi sinh, Bảo Ninh hướng ngòi bút vào số phận cá nhân, khám phá
+              những ám ảnh hậu chiến, kí ức đau thương, bi kịch tình yêu và những giằng xé phức tạp trong đời sống nội
+              tâm con người. Với cách tiếp cận ấy, nhà văn đã góp phần mở rộng chiều sâu nhận thức về con người, đưa con
+              người trở về với bản thể đa diện, vừa mang vẻ đẹp lí tưởng, vừa chất chứa những tổn thương và giới hạn
+              nhân tính. Nghiên cứu đề tài <em>Quan niệm con người trong tiểu thuyết Nỗi buồn chiến tranh</em> vì thế
+              nhằm làm rõ những đổi mới trong cách nhìn nhận, khám phá con người của Bảo Ninh, đồng thời nhận diện đóng
+              góp của tác phẩm đối với tiến trình đổi mới văn học Việt Nam sau năm 1975.
+            </p>
+
+            <h3>2. Giải quyết vấn đề</h3>
+            <h4>2.1. Quan niệm về con người trong văn học sau 1975</h4>
+            <p>
+              Quan niệm nghệ thuật về con người không phải là một phạm trù bất biến, mà luôn vận động trong mối tương
+              quan với những biến chuyển của lịch sử. Trước năm 1975, trong không khí khẩn trương của cuộc chiến đấu
+              giành độc lập, văn xuôi hiện đại chịu chi phối mạnh mẽ của cảm hứng sử thi và “chủ nghĩa đề tài”. Nghĩa
+              là, con người chủ yếu được khắc họa ở tầm vóc cộng đồng, gắn liền với lý tưởng chung và những trọng trách
+              lớn lao của thời đại. Khi đất nước bước vào hòa bình, đặc biệt từ công cuộc Đổi mới năm 1986 với tinh thần
+              “nhìn thẳng vào sự thật”, văn học dần dịch chuyển trọng tâm từ cái chung sang cái riêng, từ những khuôn
+              mẫu anh hùng hóa sang việc khám phá chiều sâu bản thể, ý thức cá nhân và những góc khuất đời tư. Ở điểm
+              giao thoa ấy, sứ mệnh của người viết cũng mở rộng, nhà văn không chỉ cất lên tiếng nói đồng thanh của dân
+              tộc mà còn trở thành người lắng nghe, nâng đỡ tiếng nói riêng tư của từng số phận, từng kiếp người.
+            </p>
+            <p>
+              Đặt trong dòng chảy chuyển mình chung của văn xuôi sau 1975, Bảo Ninh hiện lên vừa như một người lính từng
+              đi qua khốc liệt của chiến trường mặt trận B3, vừa như một nhà văn dấn thân vào cõi sâu ký ức và tâm linh
+              hậu chiến. Thay vì dựng nên những nhân vật trọn vẹn, bất khả xâm phạm theo lối ngợi ca quen thuộc trước
+              đó, ông nhìn con người với tất cả sự mong manh, rạn vỡ và “rất người”. Nhân vật của Bảo Ninh bước ra khỏi
+              chiến tranh mang theo những vết thương âm ỉ, những dằn vặt nội tâm không dễ nguôi ngoai và những lớp bản
+              ngã đầy mâu thuẫn. Chính sự dịch chuyển quan niệm ấy đã tạo nên nền tảng tư tưởng để <em>Nỗi buồn chiến
+                tranh</em> chạm tới những tầng sâu bi kịch của con người giữa thời hậu chiến.
+            </p>
+
+            <h4>2.2. Con người hậu chiến với những ám ảnh, kí ức và tổn thương tinh thần</h4>
+            <p>
+              Mở rộng biên độ khám phá số phận cá nhân, <em>Nỗi buồn chiến tranh</em> không khép lại hành trình của
+              người lính ở khoảnh khắc chiến thắng mà tiếp tục soi chiếu vào những vùng tối sâu thẳm của tâm lý con
+              người khi bước ra khỏi cuộc chiến. Trở về với đời thường, không còn khói lửa của bom rơi đạn nổ hay những
+              hiểm nguy sinh tử trực diện, nhưng Kiên - người chiến sĩ sống sót sau chiến tranh, vẫn không thể tự giải
+              thoát khỏi các hồi tưởng về cuộc chiến tranh vừa qua và về các đồng đội đã mất như một chứng bệnh trầm cảm
+              [2]. Trong cái nhìn của Bảo Ninh, chiến tranh không chấm dứt khi tiếng súng ngừng vang, mà hóa thành những
+              vết thương vô hình âm ỉ tàn phá đời sống tinh thần của người ở lại. Quá khứ, hiện tại đồng hiện trong một
+              phân cảnh. Nói đúng hơn, trong tiểu thuyết của Bảo Ninh, quá khứ luôn chiếm đoạt những khoảnh khắc của
+              hiện tại một cách thô bạo, khiến cho trong chốc lát, người kể chuyện không còn phân biệt, minh định được
+              đâu là thực, đâu là ảo. Sự xâm lấn của những hồi ức trong tiềm thức mạnh mẽ, dồn dập và thường xuyên đến
+              nỗi, cuộc đời thực tại của Kiên dần trở nên trống rỗng, không thực.
+            </p>
+            <p>
+              Hiện tượng này có thể được lí giải từ bản chất của chấn thương. Như Anna Gotlib nhận định: Chấn thương,
+              trong nhiều lớp vỏ của nó, đã là một phần của những tự sự này từ thời xa xưa, thường là bởi nó đập vỡ
+              những địa hình của các thế giới đời sống của chúng ta. Phá vỡ những ý nghĩa cơ bản nhất, hầu như được mặc
+              định mà hoạt động tự nhận thức của chúng ta đã tạo dựng, nó thay thế những tự sự quen thuộc của chúng ta
+              bằng một cái gì đó đôi khi khủng khiếp, lạ lùng, không thể nói lên được [3]. Trong <em>Nỗi buồn chiến
+                tranh</em>, sự đứt gãy, xáo trộn của kí ức không chỉ khiến Kiên liên tục sống lại những đau thương đã
+              qua mà còn làm đảo lộn cảm thức về thực tại, khiến anh dần đánh mất khả năng hòa nhập với cuộc sống thời
+              bình. Những mảnh hồi ức rời rạc liên tục khơi gợi, nối tiếp và chồng lấn lên nhau, khiến một mất mát vừa
+              được gợi nhắc lại kéo theo những đau thương khác; nỗi đau vì thế không ngừng tích tụ, chồng chất và trở
+              nên dai dẳng.
+            </p>
+            <p>
+              Kiên được miêu tả như một kẻ mộng du đi giữa cuộc đời. Việc tham gia đội thu nhặt hài cốt tử sĩ, trở lại
+              những vùng chiến trường xưa với những địa danh như sông Sa Thầy, đèo Thăng Thiên, truông Gọi Hồn, hồ Cá
+              Sấu đã đánh thức những hồi ức tưởng chừng bị chôn vùi, biến tâm thức anh thành không gian trú ngụ vĩnh
+              viễn của những người đồng đội đã khuất: <em>“Theo dần năm tháng những luồng sinh khí chết ấy đã đậm lại
+                trong lòng anh, hoà vào tiềm thức trở thành bóng tối của tâm hồn anh. Dằng dặc trôi qua trong hồi ức của
+                Kiên vô vàn những hồn ma thân thiết, lẳng lặng âm thầm kéo lê mãi trong đời anh nỗi đau buồn chiến
+                tranh. Gần như toàn bộ cuộc đời chiến đấu với cả một đạo quân những người đã chết trở về qua những giấc
+                mơ dài không dứt, với âm vang ngày tháng cũ như những chuỗi sấm nguồn xa tắp làm tâm hồn anh lúc sôi
+                sục, lúc nhói đau, lúc ngưng lặng đi”</em> [1, tr.31].
+            </p>
+
+            <blockquote class="literary-quote">
+              “Những tổn thất, những mất mát có thể bù đắp, các vết thương sẽ lành đau khổ sẽ hóa thạch nhưng nỗi buồn
+              về cuộc chiến tranh thì sẽ càng ngày càng thấm thía hơn, sẽ không bao giờ nguôi.”
+              <cite>— Bảo Ninh, Nỗi buồn chiến tranh [1, tr.274]</cite>
+            </blockquote>
+
+            <p>
+              Nỗi buồn không nguôi ấy còn bắt nguồn từ mặc cảm đau đớn của chính sự sống sót, khi Kiên buộc phải đối
+              diện với nghịch lí nghiệt ngã giữa cái chết của đồng đội và sự tồn tại của bản thân. Trong suy tưởng của
+              nhân vật, chiến thắng và hòa bình không thể xóa nhòa sự thật tàn khốc về những sinh mệnh ưu tú nhất đã bị
+              chiến tranh nghiền nát: <em>“Một người ngã xuống để những người khác sống, điều đó chẳng có gì mới. Nhưng
+                khi anh và tôi thì sống còn những người ưu tú nhất, tốt đẹp nhất, những người xứng đáng hơn ai hết quyền
+                sống trên cõi dương này đều gục ngã, bị nghiền nát, bị cỗ máy đẫm máu của chiến trận chà đập, đày đoạ,
+                bị bạo lực tăm tối hành hạ, làm nhục rồi giết chết, bị chôn vùi, bị quét sạch, bị tuyệt diệt, thì sự
+                bình yên này, cuộc sống này cảnh trời êm biển lặng này là cả một nghịch lí quái gở”</em> [1, tr.274].
+            </p>
+            <p>
+              Chiến tranh kết thúc, đất nước giành được độc lập, nhưng không phải mọi mất mát đều có thể bù đắp và không
+              phải người sống sót nào cũng tìm được sự bình yên; nỗi dằn vặt của Kiên vì thế mang chiều sâu nhân sinh
+              của một con người ý thức thấm thía về cái giá của sự sống. Bước vào thời bình, Kiên sống trong sự bủa vây
+              triền miên của quá khứ, nơi những ác mộng rợn người khiến tâm hồn mỗi ngày một thêm hoang phế, vật vờ toàn
+              những hồn ma bóng quỷ [1, tr.86]. Mỗi lần bàng hoàng tỉnh giấc sau cơn ác mộng tái hiện cái chết bi thảm
+              của đồng đội, Kiên lại rơi vào trạng thái kiệt quệ cả thể chất lẫn tinh thần: <em>“Toàn thân tôi lạnh giá
+                nhưng đẫm mồ hôi, cổ họng đau rát vì mê hoảng la hét, môi rớm máu, cúc áo ngủ đứt tung, ngực bị móng tay
+                cào xoạc da. Và trái tim tôi run rẩy nhói đau, hồi hộp đập dồn như treo trên đầu sợi chỉ”</em> [1,
+              tr.58]. Có những đêm dài, anh choàng tỉnh và bắt gặp mình vật vã dưới sàn nhà nước mắt ướt mặt [1, tr.88].
+              Bị cầm tù trong vùng kí ức sang chấn, Kiên nhận ra sự lệch pha không thể cứu vãn: <em>“Sau cuộc chiến
+                tranh ấy chẳng còn gì nữa cả trong đời anh. Chỉ còn những mộng mị hão huyền. Sau cuộc chiến tranh ấy anh
+                dường như chẳng còn ở trong một ‘kênh’ với mọi người. Càng ngày Kiên càng có cảm giác rằng không phải
+                mình đang sống mà là đang bị mắc kẹt lại trên cõi đời này”</em> [1, tr.104].
+            </p>
+            <p>
+              Tuy nhiên, trong chiều sâu của tâm hồn nhân vật, kí ức chiến tranh vừa là nguồn cơn của những tổn thương,
+              vừa trở thành điểm tựa tinh thần và ý nghĩa tồn tại của Kiên. Anh không thể và cũng không cho phép mình
+              lãng quên những người đã khuất, bởi việc nhớ lại và viết về họ dần trở thành sứ mệnh thiêng liêng của cuộc
+              đời anh. Bảo Ninh diễn tả hành trình trở về với quá khứ ấy bằng ánh sáng thức tỉnh, ánh sáng cứu rỗi của
+              đời anh, nơi Kiên tự ý thức mình mang thiên chức là một cây bút của những người đã hy sinh. Viết tiểu
+              thuyết ở đây không đơn thuần là hoạt động sáng tạo nghệ thuật mà là cách con người đối diện với sang chấn,
+              sắp xếp lại những mảnh vỡ kí ức và tìm kiếm ý nghĩa cho sự sống sót của bản thân.
+            </p>
+
+            <h4>2.3. Con người cá nhân với tình yêu và khát vọng hạnh phúc riêng tư</h4>
+            <p>
+              Trong <em>Nỗi buồn chiến tranh</em>, Bảo Ninh không chỉ quan tâm đến con người trong tư cách người chiến
+              sĩ mà còn trở về với con người cá nhân, mang trong mình những nhu cầu tình cảm và khát vọng hạnh phúc đời
+              thường. Trong cái nhìn chiêm nghiệm của nhà văn, chiến tranh hiện lên như một thực tại đối nghịch hoàn
+              toàn với đời sống tình cảm và bản năng sinh tồn bình dị của con người: <em>“Chao ôi, chiến tranh là cõi
+                không nhà, không cửa, lang thang khốn khổ và phiêu bạt vĩ đại, là cõi lòng không đàn ông, không đàn bà,
+                là thế giới thảm sầu vô cảm và tuyệt tự khủng khiếp nhất của giòng giống con người”</em> [1, tr.38].
+              Chính sự khắc nghiệt ấy đã tạo nên một thời buổi ngược đời, nơi những gì nhỏ nhoi, con con như niềm vui
+              nỗi buồn hàng ngày của kiếp người lại trở nên trái lẽ và gần như điềm gở [1, tr.3].
+            </p>
+            <p>
+              Trước chiến tranh, tình yêu của Kiên và Phương gắn với những lời hẹn ước mãnh liệt: <em>“Mãi mãi chúng
+                mình sẽ không rời xa nhau chứ Kiên? Và khi chết cũng chết ở bên nhau nhé”</em> [1, tr.181–182]. Thế
+              nhưng, ngay trong những ngày tháng hạnh phúc ấy, Phương đã linh cảm về một tương lai đổ nát, thiêu hủy, lo
+              sợ sẽ không bao giờ còn một tối nào như tối nay [1, tr.129]. Khi Kiên bước vào cuộc chiến, Phương trở
+              thành biểu tượng của tuổi trẻ và tương lai hạnh phúc anh không thể thực hiện.
+            </p>
+            <p>
+              Đáng chú ý, tình yêu không mất đi trong những năm tháng chiến tranh mà trở thành điểm tựa tinh thần giúp
+              Kiên níu giữ phần đời sống riêng tư giữa hiện thực khốc liệt, thậm chí bảo toàn nhân tính, kéo anh ra khỏi
+              bờ vực của sự tàn nhẫn. Khi bắt sống được những tên thám báo đã giết hại ba cô gái của trại tăng gia, Kiên
+              từng quyết định cho chúng nhận cái chết theo kiểu chết tận mắt, chết tận tay, chết nhìn thấy đáy huyệt:
+              <em>“Vậy mà tới giây chót, móc tay vào vòng cò rồi, lên súng rồi, anh lại tha tử hình chúng. Chẳng phải vì
+                những lời van xin, chẳng vì nỗi hoang mang của đồng đội, mà bởi tự nhiên lúc đó anh chợt nhớ tới
+                Phương... ‘Anh sẽ giết nhiều người chứ? Sẽ trở thành người hùng chứ?’... Hoàn toàn khó tin, hoàn toàn
+                không đúng lúc, không ăn nhập gì với cảnh huống lúc ấy, thế mà anh lại nghĩ đến nàng, nhớ lại lời nàng,
+                và thế là thôi, anh đã để cho bọn họ được sống”</em> [1, tr.186].
+            </p>
+            <p>
+              Tuy nhiên, bi kịch còn tiếp diễn khi hòa bình lập lại. Những biến cố nghiệt ngã của chiến tranh đã làm tàn
+              lụi, nhếch nhác đời Phương; cô đau đớn tự nhận mình là <em>“vực thẳm xấu xa và đen tối của đời anh”</em>
+              [1, tr.75], còn Kiên vẫn cố lưu giữ hình ảnh nàng vĩnh viễn ở ngoài thời gian, vĩnh viễn trong trắng, vĩnh
+              viễn tuổi thanh xuân. Qua bi kịch Kiên – Phương, Bảo Ninh thể hiện sự đổi mới sâu sắc trong quan niệm nghệ
+              thuật về con người: con người được nhìn nhận như một cá thể độc lập, có đời sống tình cảm, những khát vọng
+              và quyền được hưởng hạnh phúc riêng tư. Chiến tranh không chỉ cướp đi những gì con người đang có, mà còn
+              phá hủy cả những gì họ có thể trở thành.
+            </p>
+
+            <h4>2.4. Con người được đặt trong mối quan hệ phức tạp với sự khủng hoảng nhân tính</h4>
+            <p>
+              Một biểu hiện quan trọng trong sự đổi mới quan niệm nghệ thuật về con người của <em>Nỗi buồn chiến
+                tranh</em> nằm ở việc Bảo Ninh đi sâu khám phá những mâu thuẫn và nghịch lí nội tại, đặt con người vào
+              giữa những giằng xé của bổn phận và bản năng, trách nhiệm cộng đồng và khát vọng riêng tư, sự sống và cái
+              chết, bạo lực và lòng trắc ẩn.
+            </p>
+            <p>
+              Trước hết, trường hợp Can đào ngũ phơi bày một nghịch lí đau đớn: người lính không sợ cái chết nhưng lại
+              kinh hoàng trước nguy cơ đánh mất nhân tính khi phải liên tục giết chóc: <em>“Tôi không sợ chết, nhưng cứ
+                bắn mãi giết mãi thế này thì chết hoại tình người”</em> [1, tr.25]. Nỗi day dứt của Can còn bắt nguồn từ
+              cảnh mẹ già ở quê nhà: <em>“Mình vào đây làm gì khi để mẹ già ở nhà cơ cực không nơi nương tựa, ngày đêm
+                than khóc nhớ con”</em> [1, tr.26]. Hành động đào ngũ không bị đóng khung trong hệ quy chiếu đạo đức
+              giản đơn để phân định anh hùng hay hèn nhát, mà trở thành tình huống bộc lộ xung đột nghiệt ngã giữa nghĩa
+              vụ chiến đấu và quyền được sống của cá nhân.
+            </p>
+            <p>
+              Những mâu thuẫn nội tâm ấy còn hiện diện trong chính Kiên, đặc biệt qua cách anh ứng xử với khát vọng tình
+              cảm của đồng đội ở khu trại tăng gia. Lý ra là chỉ huy, anh cần ngăn chặn, uốn nắn, chấn chỉnh; <em>“Song
+                trái tim, trái tim của anh, trái tim thực thụ của người lính chiến không đời nào cho phép anh ra tay
+                hành động như vậy... trái tim anh nó buộc anh phải im lặng, buộc anh phải hết lòng cảm thông. Chứ còn
+                biết làm thế nào khác được, thực thể trước tiếng gọi man sơ, hoang dã ấy của tuổi thanh xuân?”</em> [1,
+              tr.36]. Nhìn những đồng đội trẻ tuổi, Kiên nhớ lại bản thân từng có một thời nhân tính và nhân dạng chưa
+              bị bạo lực hủy hoại, từng ngập lòng ham muốn, si mê, ghen tuông và tủi hờn [1, tr.38].
+            </p>
+            <p>
+              Đặc biệt, bi kịch nội tâm của Kiên được đẩy đến giới hạn trong tình huống Hòa gặp nạn ở trảng cỏ. Trong
+              tầm ba chục thước, Kiên đủ sức tung quả lựu đạn vào giữa đám lính Mỹ, nhưng anh cứ nín lặng, quỳ mãi sau
+              lùm cây, giữ khư khư cái dấu chấm hết ấy trong lòng bàn tay [1, tr.271]. Sự tê liệt, bất lực và nỗi sợ của
+              một con người bằng xương bằng thịt cho thấy nhà văn không né tránh những khoảnh khắc yếu đuối của người
+              lính, mà nhìn thẳng vào chúng như một phần sự thật phức tạp của chiến tranh. Từ những lát cắt đa chiều ấy,
+              giá trị nhân bản của tác phẩm không nằm ở việc kiến tạo những hình mẫu hoàn hảo, mà ở sự thấu hiểu và bảo
+              vệ phẩm giá con người ngay trong những giới hạn, đổ vỡ của số phận.
+            </p>
+
+            <h3>3. Kết luận</h3>
+            <p>
+              Có thể nói, <em>Nỗi buồn chiến tranh</em> của Bảo Ninh là minh chứng tiêu biểu, đại diện cho sự đổi mới
+              trong quan niệm nghệ thuật về con người của văn xuôi Việt Nam sau năm 1975. Ở đó, hình tượng con người
+              không còn được phác họa theo khuôn mẫu anh hùng toàn diện, toàn bích gắn liền với lý tưởng cộng đồng như
+              giai đoạn trước, mà được trả về với tư cách những con người bình thường, bằng xương bằng thịt, mang đầy đủ
+              những rạn vỡ, khát vọng và góc khuất nội tâm. Qua việc bóc tách và đi sâu vào các tầng diện đời sống nhân
+              vật Kiên – từ những chấn thương ký ức hậu chiến, bi kịch tình yêu riêng tư bị tước đoạt cho đến những phút
+              giây giằng xé trước giới hạn nhân tính – người viết đã làm rõ cách Bảo Ninh phá vỡ cái nhìn một chiều để
+              kiến tạo một chân dung con người đa diện, chân thực. Đúng như quy luật muôn đời của nghệ thuật, văn học
+              suy cho cùng là những vòng tròn đồng tâm mà tâm điểm bất biến chính là con người.
+            </p>
+          </div>
+
+          <div class="ref-box">
+            <h4>4. Tài liệu tham khảo</h4>
+            <ul>
+              <li>[1] Bảo Ninh (1990), <em>Tiểu thuyết Nỗi buồn chiến tranh</em>, Nxb Trẻ.</li>
+              <li>[2] Trần Đình Sử (2022), <em>Một cách viết khác về chiến tranh</em>. <a
+                  href="https://vannghequandoi.com.vn/binh-luan-van-nghe/noi-buon-chien-tranh-mot-cach-viet-khac-ve-chien-tranh_13950.html"
+                  target="_blank" rel="noopener">Liên kết</a></li>
+              <li>[3] Anna Gotlib, <em>Chấn thương và chuyện kể</em> (Hải Ngọc dịch). <a
+                  href="https://hieutn1979.wordpress.com/2021/01/03/anna-gotlib-chan-thuong-va-chuyen-ke/"
+                  target="_blank" rel="noopener">Liên kết</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Bài viết 2 -->
+        <article class="article-card" id="crit-2" style="display: none;">
+          <header class="article-header">
+            <div class="section-kicker">II. Phê bình văn học — Bài viết 2</div>
+            <h2>Đổi mới điểm nhìn trần thuật trong văn xuôi Việt Nam sau 1975 qua <em>“Chiếc thuyền ngoài xa”</em>
+              (Nguyễn Minh Châu) và <em>“Cánh đồng bất tận”</em> (Nguyễn Ngọc Tư)</h2>
+            <div class="article-meta">
+              <span>Nghệ thuật tự sự</span>
+              <span>•</span>
+              <span>Điểm nhìn &amp; Dòng ký ức nội tâm</span>
+            </div>
+          </header>
+
+          <figure class="article-figure">
+            <img src="https://images.unsplash.com/photo-1680000352546-acaed833f4f2?auto=format&fit=crop&w=1400&q=80"
+              alt="Chiếc thuyền trong màn sương sớm" onerror="fallbackImg(this, 'Chiếc thuyền ngoài xa')" />
+            <figcaption>Sự đối lập giữa vẻ đẹp toàn bích của chiếc thuyền trong màn sương và hiện thực đời sống lam lũ
+              phía sau — ẩn dụ sâu sắc cho điểm nhìn đa chiều.</figcaption>
+          </figure>
+
+          <div class="prose">
+            <h3>1. Đặt vấn đề</h3>
+            <p class="dropcap">
+              Nguyễn Minh Châu (1930 – 1989), quê ở Nghệ An, là nhà văn trưởng thành trong quân ngũ, từng có nhiều năm
+              gắn bó với cuộc kháng chiến chống Mỹ. Suốt cuộc đời cầm bút, ông luôn khao khát khám phá cái đẹp và sự
+              chân thật của cuộc sống, được xem là người “tiền trạm đổi mới” [1]. Sau năm 1975, trước những chuyển biến
+              của đời sống xã hội, Nguyễn Minh Châu đã có sự đổi mới mạnh mẽ trong tư duy nghệ thuật, thể hiện rõ nét
+              qua những cách tân trong nghệ thuật trần thuật, đặc biệt là phương diện điểm nhìn trong truyện ngắn
+              <em>Chiếc thuyền ngoài xa</em>.
+            </p>
+            <p>
+              Nguyễn Ngọc Tư (1976), quê ở Đầm Dơi, Cà Mau, là một trong những cây bút tiêu biểu của văn xuôi Việt Nam
+              đương đại. Với lối viết mộc mạc, giàu cảm xúc và khả năng khám phá chiều sâu tâm lí, truyện ngắn <em>Cánh
+                đồng bất tận</em> (2005) là một dấu ấn nổi bật. Thông qua việc lựa chọn nhân vật Nương làm người kể
+              chuyện ở ngôi thứ nhất, kết hợp giữa điểm nhìn hiện tại và dòng hồi tưởng, kí ức nội tâm, Nguyễn Ngọc Tư
+              đã tái hiện hiện thực từ những trải nghiệm mang tính cá nhân, mở ra nhiều chiều sâu trong việc khám phá
+              tâm lí và số phận nhân vật.
+            </p>
+
+            <h3>2. Giải quyết vấn đề</h3>
+            <h4>2.1. Cơ sở lí luận và khái quát sự vận động của điểm nhìn trần thuật trong văn xuôi Việt Nam trước và
+              sau 1975</h4>
+            <p>
+              Điểm nhìn là vấn đề then chốt của kết cấu tác phẩm nghệ thuật. Người kể chuyện bao giờ cũng kể câu chuyện
+              từ điểm nhìn nhất định, được hiểu là vị trí để quan sát, trần thuật, đánh giá [3, tr.10]. Có thể phân chia
+              điểm nhìn trong tác phẩm tự sự thành nhiều loại: điểm nhìn của người kể chuyện và nhân vật; điểm nhìn bên
+              ngoài và điểm nhìn bên trong; điểm nhìn không gian (nhìn xa – nhìn gần) và điểm nhìn thời gian (hiện tại –
+              hồi ức); điểm nhìn mang tính tâm lí, tư tưởng. Câu chuyện được kể từ nhiều điểm nhìn, gắn với nhiều quan
+              điểm khác nhau, thậm chí đối lập nhau, tạo nên tính đối thoại của tác phẩm và đặt người đọc vào vai trò
+              chủ động hơn trong việc diễn giải và đánh giá.
+            </p>
+            <p>
+              Trong giai đoạn 1945 – 1975, người kể chuyện thường đồng nhất cái nhìn của mình với chân lí — cái nhìn
+              “toàn tri”, được bảo đảm bằng kinh nghiệm cộng đồng. Sau 1975, đặc biệt từ đầu thập kỉ 80 và sau 1986, văn
+              xuôi chuyển mạnh sang cảm hứng thế sự – đời tư với điểm nhìn cá thể hoá: từ <em>Miền cháy</em>, <em>Đất
+                trắng</em> chuyển sang <em>Thời xa vắng</em>, <em>Mùa lá rụng trong vườn</em>, <em>Bến quê</em>, rồi
+              <em>Nỗi buồn chiến tranh</em>, <em>Cánh đồng bất tận</em>, <em>Bến không chồng</em>, <em>Tướng về
+                hưu</em>, <em>Chiếc thuyền ngoài xa</em>... Các nhà văn đương đại ít kể lại những câu chuyện “mọi người
+              đã biết” mà chủ yếu kể câu chuyện “như tôi biết”. Đa dạng hóa điểm nhìn trần thuật giúp hiện thực được
+              phản ánh từ nhiều góc độ, xóa bỏ khoảng cách, tạo nên mối quan hệ bình đẳng hơn giữa nhà văn và độc giả.
+            </p>
+
+            <h4>2.2. Sự luân phiên, lồng ghép điểm nhìn trần thuật trong truyện ngắn <em>Chiếc thuyền ngoài xa</em> của
+              Nguyễn Minh Châu</h4>
+            <p>
+              Từ bỏ sự áp đặt một quan điểm duy nhất, <em>Chiếc thuyền ngoài xa</em> chuyển dịch điểm nhìn vào nhiều
+              nhân vật để các ý thức cùng có quyền phát ngôn và đối thoại. Trước hết là điểm nhìn của người kể chuyện –
+              nghệ sĩ nhiếp ảnh Phùng ở ngôi thứ nhất. Anh trần thuật câu chuyện từ nhiều bình diện: không gian, thời
+              gian, bên ngoài và bên trong. Điểm nhìn của Phùng vận động theo quá trình nhận thức: ban đầu say mê trước
+              vẻ đẹp toàn bích của chiếc thuyền trong màn sương sớm, ngỡ như bắt gặp <em>“một cảnh đắt trời cho”</em>
+              [2, tr.10]; ngay sau đó lại bàng hoàng chứng kiến cảnh người đàn ông hàng chài dùng thắt lưng quật tới tấp
+              vào lưng vợ [2, tr.12]. Phùng nhận ra cuộc sống không thể chỉ nhìn qua vẻ ngoài.
+            </p>
+            <p>
+              Bên cạnh đó là điểm nhìn của hai đứa trẻ: thằng Phác căm phẫn lao vào chống trả cha để bảo vệ mẹ <em>“như
+                một viên đạn trên đường lao tới đích”</em> [2, tr.13], còn người chị gái lại đau đớn rượt đuổi, vật nhau
+              với Phác để tước con dao găm [2, tr.16] – cho thấy sự chín chắn và nỗi đau âm thầm. Tiếp đến là điểm nhìn
+              của chánh án Đẩu xuất phát từ góc độ pháp luật và lẽ công bằng, ban đầu khuyên người đàn bà ly hôn ngay để
+              thoát khỏi người chồng vũ phu [2, tr.19], nhưng sau đó dần nhận ra sự hạn chế trong cách nhìn đơn giản của
+              mình. Cuối cùng là điểm nhìn của người đàn bà làng chài – người trực tiếp trải qua nỗi khổ mưu sinh và
+              trách nhiệm với con cái: <em>“Lòng các chú tốt nhưng các chú không phải là người làm ăn.... cho nên các
+                chú không hiểu được nỗi khổ của các người làm ăn lam lũ, khó nhọc.... Các chú không phải là đàn bà, chưa
+                bao giờ các chú biết như thế nào là nỗi vất vả của người đàn bà trên một chiếc thuyền không có người đàn
+                ông”</em> [2, tr.20–22]. Những điểm nhìn ấy tạo nên một cuộc đối thoại đa chiều, giúp hiện thực thoát
+              khỏi cái nhìn đơn tuyến.
+            </p>
+
+            <h4>2.3. Trần thuật theo “dòng ký ức nội tâm” trong <em>Cánh đồng bất tận</em> của Nguyễn Ngọc Tư</h4>
+            <p>
+              Bên cạnh việc luân phiên, lồng ghép điểm nhìn, văn xuôi sau 1975 còn đổi mới qua hình thức trần thuật theo
+              “dòng ký ức nội tâm”. Các sự kiện không tái hiện theo trình tự tuyến tính mà đan xen giữa quá khứ và hiện
+              tại thông qua hồi ức, liên tưởng của nhân vật. <em>Cánh đồng bất tận</em> của Nguyễn Ngọc Tư được triển
+              khai như một dòng chảy miên man trong suy nghĩ của nhân vật Nương — cô gái tội nghiệp, nạn nhân của thái
+              độ vô trách nhiệm của người lớn và sự tan vỡ hạnh phúc gia đình.
+            </p>
+            <p>
+              Dòng hồi tưởng của Nương ban đầu gợi về tuổi thơ bình dị nơi sông nước: <em>“má nằm võng hát đưa mình ngủ
+                ấy, hay ngồi giặt áo bên hè, cúi đầu giữa vầng khói mơ màng thổi bếp lửa đun…”</em> [5, tr.169]. Thế
+              nhưng ký ức ám ảnh về buổi trưa chứng kiến má đi cùng người đàn ông bán vải khiến cô suốt nhiều năm không
+              dám nhớ má [5, tr.169]. Gia đình tan vỡ, người cha đốt nhà, đưa hai đứa con cùng đàn vịt bước vào cuộc
+              sống phiêu bạt triền miên. Đặc biệt, tác phẩm khép lại bằng sự thức tỉnh muộn màng đầy đau nhói khi Nương
+              nhận ra nỗi đau của mẹ năm xưa tương đồng với bi kịch của chính mình hiện tại: <em>“Rồi ký ức ùa về kinh
+                hãi, vẻ mặt má tôi cái hôm bị người đàn ông bán vải đo lên người hình như không phải là khoái lạc thăng
+                hoa, nó giống như tôi bây giờ, đau ràn rụa, nhói tận chân tóc. Trời ơi, tại sao tôi không nhận ra điều
+                đó, ngay lúc ấy…”</em> [5, tr.212]. Qua đó, Nguyễn Ngọc Tư cho thấy trong mỗi con người luôn tồn tại hai
+              bản thể: con người hiện hữu với bổn phận và con người bên trong thầm kín đầy giằng xé.
+            </p>
+
+            <h4>2.4. Tác động của đổi mới điểm nhìn trần thuật đến các phương diện nghệ thuật khác</h4>
+            <p>
+              Sự đổi mới điểm nhìn tác động toàn diện đến cốt truyện (tổ chức qua nhiều mạch kể đan xen hồi ức và suy
+              tưởng), nhân vật (được soi chiếu đa diện, bộc lộ mâu thuẫn nội tâm), ngôn ngữ (cá thể hóa theo vốn sống
+              từng chủ thể) và giọng điệu trần thuật (linh hoạt giữa suy tư, triết luận, trữ tình và đời thường).
+            </p>
+
+            <h4>2.5. Ý nghĩa và giá trị của sự đổi mới điểm nhìn trần thuật</h4>
+            <p>
+              Sự linh hoạt trong tổ chức điểm nhìn mở rộng khả năng phản ánh hiện thực đa chiều, tránh cách nhìn đơn
+              tuyến; đi sâu khám phá thế giới nội tâm và những giằng xé bên trong con người; đồng thời phát huy vai trò
+              chủ động của người đọc trong việc suy ngẫm, đối chiếu các góc nhìn và tự đưa ra đánh giá.
+            </p>
+
+            <h3>3. Kết luận</h3>
+            <p>
+              Đổi mới điểm nhìn trần thuật trong văn xuôi Việt Nam sau năm 1975 không đơn thuần là sự cách tân kỹ thuật
+              kể chuyện mà phản ánh bước chuyển quan trọng trong tư duy nghệ thuật: nhà văn không còn giữ vị trí độc
+              quyền chân lý mà mở ra tinh thần dân chủ trong văn học hiện đại, khẳng định sức sống và sự vận động không
+              ngừng của văn xuôi Việt Nam.
+            </p>
+          </div>
+
+          <div class="ref-box">
+            <h4>4. Tài liệu tham khảo</h4>
+            <ul>
+              <li>[1] Nguyễn Thị Bích (2014), <em>Nghệ thuật tự sự trong truyện ngắn Việt Nam sau 1975</em> (Luận án).
+              </li>
+              <li>[2] Nguyễn Minh Châu (1987), <em>Truyện ngắn Chiếc thuyền ngoài xa</em>. <a
+                  href="https://online.pubhtml5.com/hseno/eaom/" target="_blank" rel="noopener">Liên kết</a></li>
+              <li>[3] Bùi Mạnh Hùng (chủ biên), <em>Sách giáo khoa Ngữ văn lớp 11 tập 1</em> (Kết nối tri thức với cuộc
+                sống).</li>
+              <li>[4] Nguyễn Thị Tuyết Minh, <em>Xu hướng vận động điểm nhìn trần thuật trong văn xuôi Việt Nam sau
+                  1975</em>. <a
+                  href="https://philology.hpu2.edu.vn/doc/xu-huong-van-dong-cua-diem-nhin-tran-thuat-trong-van-xuoi-viet-nam-sau-1975.html"
+                  target="_blank" rel="noopener">Liên kết</a></li>
+              <li>[5] Nguyễn Ngọc Tư (2005), <em>Cánh đồng bất tận</em>.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: VĂN HỌC & ĐIỆN ẢNH ==================== -->
+    <section id="tab-cinema" class="tab-panel">
+      <div class="article-shell">
+        <article class="article-card">
+          <header class="article-header">
+            <div class="section-kicker">III. Chuyên mục 3 — Văn học &amp; Điện ảnh</div>
+            <h2><em>Cánh đồng bất tận</em>: Từ văn chương đến điện ảnh</h2>
+            <div class="article-meta">
+              <span>Nguyên tác: Nguyễn Ngọc Tư (2005)</span>
+              <span>•</span>
+              <span>Đạo diễn: Nguyễn Phan Quang Bình (2010)</span>
+            </div>
+          </header>
+
+          <figure class="article-figure">
+            <img src="https://images.unsplash.com/photo-1543411789-1a67a2ac05c6?auto=format&fit=crop&w=1400&q=80"
+              alt="Miền Tây sông nước — bối cảnh Cánh đồng bất tận"
+              onerror="fallbackImg(this, 'Cánh đồng bất tận - Miền Tây sông nước')" />
+            <figcaption>Không gian sông nước mênh mang và kiếp “chạy đồng” của gia đình Út Võ trên màn ảnh rộng.
+            </figcaption>
+          </figure>
+
+          <div class="prose">
+            <h3>Khởi nguồn cho hành trình chuyển thể…</h3>
+            <p class="dropcap">
+              Sau <em>Mùa len trâu</em> (2004) của Nguyễn Võ Nghiêm Minh hay <em>Chuyện của Pao</em> (2006) của Ngô
+              Quang Hải, thêm một tác phẩm văn học đương đại nữa trở thành chất liệu đặc sắc cho điện ảnh Việt Nam những
+              năm đầu thế kỉ XXI, khi các nhà làm phim không ngừng tìm kiếm những câu chuyện mang đậm bản sắc vùng miền
+              và chiều sâu thân phận con người. <em>Cánh đồng bất tận</em> do Nguyễn Phan Quang Bình đạo diễn ra mắt năm
+              2010 – dựa theo truyện ngắn cùng tên nổi tiếng của nhà văn Nguyễn Ngọc Tư – tiếp tục mạch chủ đề này. Từ
+              ngôn ngữ văn chương giàu chất tự sự đến ngôn ngữ điện ảnh giàu tính tạo hình, phiên bản màn ảnh rộng đã có
+              những điều chỉnh nhất định, làm thay đổi ít nhiều cấu trúc câu chuyện gốc. Một số ý kiến đương thời cho
+              rằng bộ phim đã làm dịu đi phần nào sự khốc liệt, ám ảnh đến tận cùng của nguyên tác bằng những khuôn hình
+              trau chuốt, duy mĩ. Tuy nhiên, với tư cách một tác phẩm nghệ thuật độc lập, <em>Cánh đồng bất tận</em> vẫn
+              tạo được hiệu ứng thị giác và cảm xúc mạnh mẽ với câu chuyện về những phận người lênh đênh kiếp “chạy
+              đồng” cùng nỗi đau của sự hận thù và khát vọng được yêu thương.
+            </p>
+
+            <h3>Từ văn học đến điện ảnh…</h3>
+            <p>
+              Bộ phim kể về hành trình phiêu bạt của gia đình Út Võ cùng hai đứa con Nương và Điền. Sau khi bị vợ phản
+              bội, người cha đoạn tuyệt với cuộc sống ổn định, mang theo lòng thù hận và hai đứa con bắt đầu hành trình
+              chạy đồng chăn vịt. Ông ta trút tất cả sự oán hận khi bị phụ bạc lên hai đứa con và những người đàn bà
+              khác. Thiếu vắng tình yêu thương của mẹ và sống với một người cha vô cảm, Nương và Điền đã phải chịu đựng
+              những tháng ngày cơ cực, cam chịu, dẫn đến sự bất ổn về thể xác lẫn tâm lý. Tưởng chừng như mọi cảm xúc
+              của hai đứa trẻ đã cạn khô thì Sương xuất hiện — một cô gái điếm bị nạn do hoàn cảnh đưa đẩy đã sống chung
+              với gia đình Út Võ. Bằng tấm lòng chân thành và khát khao yêu thương, Sương dành hết sự quan tâm cho Nương
+              và Điền. Cả hai đều cảm thấy hơi ấm của tình thương, bắt đầu có những hy vọng về cuộc sống mới. Tuy nhiên,
+              Út Võ chỉ xem cô là nơi giải tỏa dục vọng cá nhân. Điều này làm Sương đau đớn và quyết định bỏ đi; sự ra
+              đi của Sương khiến Điền rơi vào hụt hẫng và bỏ đi không lâu sau đó.
+            </p>
+
+            <h3>Nghệ thuật tự sự &amp; Kết cấu 5 phần trong bộ phim</h3>
+            <p>
+              Bộ phim mở đầu với khung cảnh Sương bị đuổi đánh tàn bạo, cầu cứu sự giúp đỡ của gia đình Nương. Không
+              gian miền Tây sông nước và hành trình phiêu dạt của ba cha con được khơi mở từ đây với hình ảnh chiếc
+              thuyền – phương tiện duy nhất của họ. Ngay từ đầu, đạo diễn đã lựa chọn thủ pháp song hành giữa hiện tại
+              và hồi ức. Nương dùng lời kể của mình để giới thiệu hoàn cảnh sống, bi kịch gia đình và những cảm xúc chân
+              thực, giúp người xem dễ dàng hình dung mạch sự kiện.
+            </p>
+
+            <div class="film-structure">
+              <div class="film-step">
+                <strong>Phần 1 – Giao đãi</strong>
+                <span>Mở đầu bằng cảnh Sương bị đuổi đánh và cầu cứu gia đình Nương, dẫn dắt khán giả đến cuộc sống
+                  phiêu bạt của ba cha con Út Võ trên những cánh đồng miền Tây.</span>
+              </div>
+              <div class="film-step">
+                <strong>Phần 2 – Thắt nút</strong>
+                <span>Hé lộ bi kịch người mẹ bỏ đi khiến Út Võ thù hận. Sự xuất hiện của Sương mang lại hơi ấm tình
+                  thương và hy vọng mái ấm cho Nương và Điền.</span>
+              </div>
+              <div class="film-step">
+                <strong>Phần 3 – Phát triển</strong>
+                <span>Mâu thuẫn đẩy lên khi Út Võ chỉ xem Sương như nơi giải tỏa ham muốn. Sương đau đớn bỏ đi; Điền hụt
+                  hẫng bỏ nhà tìm cô, để lại Nương cô độc bên cha.</span>
+              </div>
+              <div class="film-step">
+                <strong>Phần 4 – Cao trào</strong>
+                <span>Nương bị cưỡng hiếp, còn người cha bất lực chứng kiến nỗi đau của con gái. Biến cố trở thành bước
+                  ngoặt đánh thức tình thương và sự hối lỗi trong Út Võ.</span>
+              </div>
+              <div class="film-step">
+                <strong>Phần 5 – Kết</strong>
+                <span>Người cha thức tỉnh, cùng Nương rời bỏ kiếp phiêu bạt để định cư trên mảnh đất bình yên, đưa trẻ
+                  em đến trường và hướng về đứa con sắp chào đời.</span>
+              </div>
+            </div>
+
+            <h3>Hệ thống nhân vật, lời thoại &amp; ngôn ngữ điện ảnh</h3>
+            <p>
+              Nhân vật Nương do diễn viên trẻ Ninh Dương Lan Ngọc thủ vai đã đem đến nhiều trải nghiệm mới mẻ cho khán
+              giả. Nếu trong văn chương, người viết sử dụng ngôn từ để miêu tả tinh vi diễn biến tâm lý thì trong phim,
+              tất cả được thể hiện qua “ánh mắt biết nói” của người diễn viên – ánh mắt luôn ngơ ngác, mơ hồ, lạ lẫm,
+              rồi buồn bã ngấn lệ khi Điền bỏ đi, và tràn đầy tin yêu ở đoạn cuối khi thấy cha đưa các em nhỏ tới
+              trường.
+            </p>
+            <p>
+              Về lời thoại, đạo diễn và biên kịch giữ lại tương đối nhiều lời thoại ngắn, đứt quãng – thể hiện sự suy
+              giảm khả năng giao tiếp của Nương và Điền vì sống xa cộng đồng, đồng thời lược bỏ bớt lời bình luận tự sự
+              để tập trung biểu thị qua ánh mắt và hành động. Ngoài Nương, nhân vật Điền do Võ Thanh Hòa thủ vai cũng
+              gây ấn tượng mạnh với đôi mắt “chảy nước mắt sống” gợi tổn thương âm ỉ và hành động lấy trộm áo lót của
+              Sương thể hiện sự tò mò, bỡ ngỡ của một cậu bé thiếu thốn tình thương.
+            </p>
+            <p>
+              Với thời lượng khoảng 100 phút, bộ phim kết hợp các góc máy từ trên cao xuống để tô đậm sự trơ trọi, lạc
+              lõng của gia đình Út Võ trước thiên nhiên bao la, cùng các góc quay cận đặc tả ánh mắt, khuôn mặt nhân
+              vật. Âm thanh tự nhiên của miền sông nước như tiếng nước chảy, tiếng đàn vịt, tiếng gió thổi hòa cùng nhạc
+              nền trữ tình đã khơi gợi cảm giác bấp bênh, vô định. Đặc biệt, ở phân cảnh Nương bị cưỡng hiếp (chưa đầy
+              hai phút), đạo diễn xử lý vô cùng tinh tế bằng góc quay cận mặt và âm thanh kêu thét thảm thiết mà không
+              phản cảm, làm nổi bật ánh mắt tuyệt vọng của Nương và vẻ bàng hoàng, bất lực của người cha – chi tiết đắt
+              giá đánh thức phần người trong ông Võ.
+            </p>
+
+            <h3>Nhận xét chung về điểm khác biệt &amp; Hành trình nuôi dưỡng sự sống</h3>
+            <p>
+              So với nguyên tác, bộ phim mở rộng đất diễn cho nhân vật Điền và đặc biệt là thay đổi cái kết: thay vì bỏ
+              ngỏ nỗi băn khoăn của Nương như trong truyện, phim xác nhận Nương mang thai và xây dựng hình ảnh người cha
+              thức tỉnh, trở thành người đưa đò chở trẻ em đến trường. Nếu truyện ngắn của Nguyễn Ngọc Tư chạm đến người
+              đọc bằng giọng kể xót xa và chiều sâu nội tâm, thì bộ phim của Nguyễn Phan Quang Bình lại mở rộng biên độ
+              cảm xúc bằng hình ảnh, âm thanh và cái kết giàu tính hướng thiện. Sự gặp gỡ giữa tinh thần nguyên tác và
+              điện ảnh đã giúp <em>Cánh đồng bất tận</em> trở thành một tác phẩm kinh điển ở cả hai lĩnh vực.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: HIỆN TƯỢNG VĂN HỌC ==================== -->
+    <section id="tab-authors" class="tab-panel">
+      <div class="article-shell">
+        <div class="article-switcher">
+          <button class="pill-btn active" id="btn-auth-1" onclick="switchSubArticle('auth', 1)">Bài 1: Nguyễn Minh
+            Châu</button>
+          <button class="pill-btn" id="btn-auth-2" onclick="switchSubArticle('auth', 2)">Bài 2: Nguyễn Huy
+            Thiệp</button>
+        </div>
+
+        <!-- Bài 1: Nguyễn Minh Châu -->
+        <article class="article-card" id="auth-1">
+          <header class="article-header">
+            <div class="section-kicker">IV. Hiện tượng văn học — Bài viết 1</div>
+            <h2>Nguyễn Minh Châu — Người đi tìm hạt ngọc ẩn giấu trong bề sâu tâm hồn con người</h2>
+            <div class="article-meta">
+              <span>1930 – 1989</span>
+              <span>•</span>
+              <span>“Người mở đường tinh anh và tài năng nhất”</span>
+            </div>
+          </header>
+
+          <div class="author-banner">
+            <div class="author-monogram">MC</div>
+            <div class="author-info">
+              <h5>Nhà văn Nguyễn Minh Châu (1930 – 1989)</h5>
+              <p>Quê Quỳnh Lưu, Nghệ An • Tác phẩm tiêu biểu: <em>Dấu chân người lính</em>, <em>Mảnh trăng cuối
+                  rừng</em>, <em>Người đàn bà trên chuyến tàu tốc hành</em>, <em>Chiếc thuyền ngoài xa</em>, <em>Phiên
+                  chợ Giát</em>.</p>
+            </div>
+          </div>
+
+          <figure class="article-figure">
+            <img src="https://images.unsplash.com/photo-1747114862874-798a61665f55?auto=format&fit=crop&w=1400&q=80"
+              alt="Con thuyền neo đậu trong sương — biểu tượng văn chương Nguyễn Minh Châu"
+              onerror="fallbackImg(this, 'Nguyễn Minh Châu')" />
+            <figcaption>Hành trình từ cảm hứng sử thi – lãng mạn đến cái nhìn đời tư – thế sự đầy trắc ẩn trong văn
+              chương Nguyễn Minh Châu.</figcaption>
+          </figure>
+
+          <div class="prose">
+            <p class="dropcap">
+              Nguyễn Minh Châu trở thành một đỉnh cao tiên phong của văn xuôi Việt Nam hiện đại ở độ chín muồi, sâu sắc
+              nhất bởi đây là người có ý thức thường trực về chiều sâu đời sống và thân phận con người, dám đối diện
+              thành thực với những xung đột nội tâm và nhiệt tình dấn thân tìm kiếm cái thật của cuộc đời. Nhiều nhà
+              nghiên cứu, phê bình nhận xét Nguyễn Minh Châu là “người mở đường tinh anh và tài năng nhất” của văn học
+              Việt Nam thời kì đổi mới có lẽ cũng chính với tinh thần ấy. Ông là người dám nhìn và biết nhìn thẳng vào
+              những góc khuất, những nghịch lí và khát vọng làm người của cá nhân giữa dòng chảy lịch sử và đời thường.
+            </p>
+
+            <h3>1. Con người trong sáng tác của Nguyễn Minh Châu trước 1975</h3>
+            <p>
+              Trước năm 1975, văn học Việt Nam được xây dựng trên quan niệm về con người gắn với vẻ đẹp của chủ nghĩa
+              anh hùng, cảm hứng sử thi và khuynh hướng lãng mạn. Trong bối cảnh kháng chiến chống Mỹ, các tác phẩm của
+              ông không chỉ khắc họa những con người có lí tưởng sống cao đẹp mà còn nhấn mạnh sự tự ý thức về tầm vóc
+              lịch sử của cuộc đấu tranh giải phóng dân tộc.
+            </p>
+            <p>
+              Tiêu biểu cho cảm hứng ấy là tiểu thuyết <em>Dấu chân người lính</em> (1972) – bản anh hùng ca đậm chất sử
+              thi và trữ tình về chiến dịch Khe Sanh lịch sử. Qua hệ thống nhân vật xuyên suốt nhiều thế hệ như chính ủy
+              Kinh, đại đội trưởng Khuê, chiến sĩ trinh sát Lữ hay cô giao liên Nết, ngòi bút Nguyễn Minh Châu tập trung
+              làm tỏa sáng “hạt ngọc” nhân cách ẩn sâu trong tâm hồn họ: tình đồng đội thiêng liêng, lòng thủy chung son
+              sắt và bản lĩnh kiên cường trước cái chết. Như lời bộc bạch của chiến sĩ trẻ Lữ: <em>“Tôi muốn làm một
+                người lính bình thường nhất, và nếu có thể được, xin cho tôi được góp một phần nhỏ bé vào thắng lợi
+                chung của đất nước...”</em> [1].
+            </p>
+            <p>
+              Văn học trước 1975 còn nhấn mạnh việc hiện thực hóa lí tưởng bằng hành động cụ thể. Trong <em>Mảnh trăng
+                cuối rừng</em>, cô gái giao liên Nguyệt nhanh nhẹn lội sang bờ giúp Lãm cột dây tời, nấp ở mé ngoài để
+              che chở cho anh và bình tĩnh chỉ đường ngay cả khi bị thương [2]. Với bút pháp lí tưởng hóa, lãng mạn hóa
+              và giọng điệu ngợi ca ấm áp, Nguyễn Minh Châu đã dành gần hai thập kỷ để khám phá vẻ đẹp lung linh, kì ảo
+              của tâm hồn con người trong chiến tranh, đồng thời sớm manh nha giọng suy tư, triết lí.
+            </p>
+
+            <h3>2. Con người trong sáng tác của Nguyễn Minh Châu sau 1975</h3>
+            <p>
+              Thời kì hậu chiến, Nguyễn Minh Châu không ngừng tìm tòi để đổi mới quan niệm nghệ thuật về con người —
+              khám phá con người trong tính lưỡng diện, đa diện, phức tạp và luôn vận động. Đúng như quan niệm nghệ
+              thuật ông từng khẳng định: <em>“Văn học và cuộc đời là hai vòng tròn đồng tâm, mà tâm điểm chính là con
+                người.”</em>
+            </p>
+            <p>
+              Đến với <em>Người đàn bà trên chuyến tàu tốc hành</em>, nhà văn chuyển hướng khám phá đời sống riêng tư và
+              thế giới nội tâm phức tạp của cá nhân. Nhân vật Quỳ nhìn lại những năm tháng ở Trường Sơn và tự nhận ra sự
+              phiến diện khi từng tuyệt đối hóa người lính: <em>“Tôi đã không coi họ là những người đang sống giữa cuộc
+                đời, mà lại đòi hỏi nơi họ một thánh nhân. Tôi đã tìm cái tuyệt đối không bao giờ có”</em> [3]. Ngay cả
+              trung đoàn trưởng Hòa tài năng cũng mang những thói quen, ham muốn và nhược điểm đời thường. Con người
+              trong trang viết của ông hiện lên biết tự phản tỉnh và giàu chiều kích cá nhân.
+            </p>
+            <p>
+              Khi hướng ngòi bút vào hiện thực mưu sinh nhọc nhằn thời hậu chiến qua truyện ngắn <em>Phiên chợ
+                Giát</em>, Nguyễn Minh Châu tiếp tục khẳng định vẻ đẹp nhân bản qua khoảnh khắc lão Khúng buộc sợi dây
+              chão vào cổ con bò khoang đen để đưa xuống chợ bán: <em>“Lão Khúng biết rằng cái nốt buộc lần này sẽ không
+                bao giờ cởi ra nữa, lão đang cột cái chết vào cổ con vật. Con bò già nua làm sao thấy được một giọt nước
+                mắt của lão Khúng vừa lăn vào lớp cỏ ống nhầu nát dưới bàn chân lão trong lúc lão oằn người giang hai
+                cánh tay thúc cái then cửa giàn về một bên để mở cửa giàn bò cho con bò đi ra”</em> [4]. Giọt nước mắt
+              lặng lẽ trong đêm khuya đã soi chiếu phần người sâu kín, nghĩa tình ẩn sau vẻ ngoài thô ráp của người nông
+              dân trước gánh nặng áo cơm.
+            </p>
+            <p>
+              Tóm lại, quan niệm nghệ thuật của Nguyễn Minh Châu về con người đã có sự vận động mạnh mẽ: từ đại diện cho
+              khuynh hướng sử thi – lãng mạn trước 1975 trở thành người mở đường cho lối viết khám phá chiều sâu tâm lí
+              và đời sống cá nhân sau 1975, đặt nền móng cho nền văn học hiện đại giàu triết lý và giá trị nhân bản.
+            </p>
+          </div>
+
+          <div class="ref-box">
+            <h4>Tài liệu tham khảo</h4>
+            <ul>
+              <li>[1] Nguyễn Minh Châu (1969/1972), <em>Dấu chân người lính</em>.</li>
+              <li>[2] Nguyễn Minh Châu (1970), <em>Mảnh trăng cuối rừng</em>.</li>
+              <li>[3] Nguyễn Minh Châu (1983), <em>Người đàn bà trên chuyến tàu tốc hành</em>.</li>
+              <li>[4] Nguyễn Minh Châu (1989), <em>Phiên chợ Giát</em>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Bài 2: Nguyễn Huy Thiệp -->
+        <article class="article-card" id="auth-2" style="display: none;">
+          <header class="article-header">
+            <div class="section-kicker">IV. Hiện tượng văn học — Bài viết 2</div>
+            <h2>Nguyễn Huy Thiệp — Người đi tìm sự thật trong những góc khuất của con người</h2>
+            <div class="article-meta">
+              <span>1950 – 2021</span>
+              <span>•</span>
+              <span>“Hiện tượng độc đáo bậc nhất của văn xuôi đương đại”</span>
+            </div>
+          </header>
+
+          <div class="author-banner">
+            <div class="author-monogram">HT</div>
+            <div class="author-info">
+              <h5>Nhà văn Nguyễn Huy Thiệp (1950 – 2021)</h5>
+              <p>Sinh tại Thái Nguyên, quê gốc Thanh Trì, Hà Nội • Tác phẩm tiêu biểu: <em>Tướng về hưu</em>, <em>Muối
+                  của rừng</em>, <em>Không có vua</em>, <em>Những ngọn gió Hua Tát</em>.</p>
+            </div>
+          </div>
+
+          <figure class="article-figure">
+            <img src="https://images.unsplash.com/photo-1770977547014-b9134b6d7328?auto=format&fit=crop&w=1400&q=80"
+              alt="Núi rừng Tây Bắc — nơi gắn bó 10 năm dạy học của Nguyễn Huy Thiệp"
+              onerror="fallbackImg(this, 'Nguyễn Huy Thiệp')" />
+            <figcaption>Gần 10 năm dạy học ở vùng núi Tây Bắc và nền tảng tri thức lịch sử đã hun đúc cá tính sáng tạo
+              sắc sảo, đa chiều của Nguyễn Huy Thiệp.</figcaption>
+          </figure>
+
+          <div class="prose">
+            <p class="dropcap">
+              Sau năm 1975, văn học Việt Nam bước vào một cuộc chuyển mình sâu sắc. Trong dòng chảy ấy, sự xuất hiện của
+              Nguyễn Huy Thiệp nổi lên như một hiện tượng đặc biệt – người cách tân triệt để thể loại văn xuôi đương đại
+              với phong cách mới mẻ, độc đáo. Ông không ngần ngại đi sâu vào những vùng tối của hiện thực, phơi bày
+              những nghịch lý và góc khuất trong bản chất con người nhưng cũng chất chứa những nỗi niềm, trăn trở về con
+              người và cuộc đời.
+            </p>
+            <p>
+              Nguyễn Huy Thiệp sinh năm 1950 tại Thái Nguyên, quê gốc ở Thanh Trì, Hà Nội. Sau khi tốt nghiệp Khoa Sử,
+              Trường Đại học Sư phạm Hà Nội năm 1970, ông có khoảng mười năm gắn bó với nghề dạy học ở vùng núi Tây Bắc
+              trước khi trở về Hà Nội vào năm 1980. Nền tảng tri thức lịch sử kết hợp với những va chạm thực tế đã hun
+              đúc nơi ông vốn sống phong phú và tư duy phản biện sắc bén. Bên cạnh đó, bối cảnh Đổi Mới năm 1986 cùng
+              truyền thống Phật giáo từ gia đình đã bồi đắp thêm chiều sâu về những suy tư thiện – ác, nhân quả và thân
+              phận con người trong sáng tác của ông.
+            </p>
+            <p>
+              Khác với văn học thời chiến, sáng tác của Nguyễn Huy Thiệp hướng ngòi bút về đời sống thường nhật đầy góc
+              khuất trần trụi. Nhà nghiên cứu Nguyễn Đăng Điệp nhận xét: <em>“Tất cả các nhân vật của Nguyễn Huy Thiệp
+                được đặt trong cùng một tọa độ soi ngắm và được lột tả bằng cái nhìn đa diện”</em> [3]. Không có ai hoàn
+              toàn thánh thiện hay hoàn toàn tàn nhẫn; mỗi con người luôn tồn tại sự pha trộn giữa ánh sáng và bóng tối,
+              giữa khát vọng cao đẹp và toan tính thực dụng. Nhà phê bình Hồ Tấn Nguyên Minh cho rằng ông chuyên
+              <em>“khám phá con người bằng cặp mắt nhiều chiều, xoáy sâu vào đời sống nội tâm chằng chịt của con
+                người”</em> [2].
+            </p>
+            <p>
+              Sự đổi mới góc nhìn thể hiện rõ nét qua truyện ngắn <em>Tướng về hưu</em> – cột mốc chói lọi của văn
+              chương hậu chiến. Ông tái hiện sự hụt hẫng của người lính khi trở về qua hành trình của ông Thuấn, khắc
+              họa sự biến dạng nhân cách dưới áp lực đồng tiền qua hành động đem nhau thai nhi về cho chó ăn của đứa con
+              dâu tính toán, phơi bày xung đột gay gắt giữa đạo đức truyền thống và lối sống thực dụng.
+            </p>
+            <p>
+              Không chỉ viết về đời tư – thế sự, Nguyễn Huy Thiệp còn bày tỏ sự quan tâm sâu sắc đến mối quan hệ giữa
+              con người với thiên nhiên qua truyện ngắn <em>Muối của rừng</em>. Ban đầu, ông Diểu đi săn với tâm thế
+              chinh phục, nhưng khi chứng kiến cảnh gia đình khỉ bảo vệ và gắn bó với nhau, ông dần rung động và quyết
+              định thả con mồi. Sự thay đổi ấy cho thấy lòng trắc ẩn có thể được đánh thức khi con người biết lắng nghe
+              sự sống của muôn loài — chiều sâu được hun đúc từ gần 10 năm ông gắn bó với mảnh đất Tây Bắc.
+            </p>
+            <p>
+              Trên phương diện nghệ thuật, Nguyễn Huy Thiệp cách tân ngôn ngữ bằng cách “lạ hóa” nhận thức thông thường,
+              xây dựng những tình huống truyện đầy nghịch lí, éo le (như trong <em>Không có vua</em> hay <em>Tướng về
+                hưu</em>). Với giọng văn “lạnh” và thái độ khách quan tuyệt đối, tác giả tách biệt hoàn toàn thiên kiến
+              cá nhân để độc giả tự do phán xét nhân vật. Nhờ vậy, Nguyễn Huy Thiệp trở thành “hiện tượng độc đáo” bậc
+              nhất, người tạo ra hướng viết mới, ngôn ngữ mới và cách biểu đạt mới trong văn xuôi Việt Nam hiện đại.
+            </p>
+          </div>
+
+          <div class="ref-box">
+            <h4>Tài liệu tham khảo</h4>
+            <ul>
+              <li>[1] Bùi Thị Kim Phượng, <em>Nhà văn Nguyễn Huy Thiệp – một “hiện tượng” đặc biệt trong nền văn học
+                  Việt Nam đương đại</em>, ĐH Duy Tân. <a
+                  href="https://xhnv.duytan.edu.vn/van-o414c/nha-van-nguyen-huy-thiep-mot-hien-tuong-dac-biet-trong-nen-van-hoc-viet-nam-duong-dai-ecxwa"
+                  target="_blank" rel="noopener">Liên kết</a></li>
+              <li>[2] Hồ Tấn Nguyên Minh (2021), <em>Quan niệm về con người trong truyện ngắn Nguyễn Huy Thiệp</em>, Hội
+                Nhà văn Việt Nam. <a href="https://vanvn.vn/quan-niem-ve-con-nguoi-trong-truyen-ngan-nguyen-huy-thiep/"
+                  target="_blank" rel="noopener">Liên kết</a></li>
+              <li>[3] Nguyễn Đăng Điệp (2009), <em>Cuốn theo chiều văn Nguyễn Huy Thiệp</em>, Tạp chí Sông Hương số 171.
+                <a href="https://tapchisonghuong.com.vn/tap-chi/c158/n2298/Cuon-theo-chieu-van-Nguyen-Huy-Thiep.html"
+                  target="_blank" rel="noopener">Liên kết</a></li>
+              <li>[4] Hoàng Ngọc Hiến (1989), <em>“Tôi không chúc bạn thuận buồm xuôi gió”</em>, trong Nguyễn Huy Thiệp
+                – Tác phẩm và dư luận, NXB Trẻ.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Tạp chí Hồn Việt — Chuyên đề Văn xuôi Việt Nam sau 1975</strong>
+    <p>Không gian nghiên cứu, phê bình văn học, điện ảnh chuyển thể và chân dung các nhà văn tiêu biểu thời kỳ Đổi mới.
+    </p>
+  </footer>
+
+  <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Lên đầu trang">↑</button>
+
+  <script>
+    let currentSize = 17;
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+      const panel = document.getElementById('tab-' + tabId);
+      const btn = document.querySelector('.nav-btn[data-tab="' + tabId + '"]');
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchSubArticle(prefix, num) {
+      const a1 = document.getElementById(prefix + '-1');
+      const a2 = document.getElementById(prefix + '-2');
+      const b1 = document.getElementById('btn-' + prefix + '-1');
+      const b2 = document.getElementById('btn-' + prefix + '-2');
+
+      if (num === 1) {
+        a1.style.display = 'block';
+        a2.style.display = 'none';
+        b1.classList.add('active');
+        b2.classList.remove('active');
+      } else {
+        a1.style.display = 'none';
+        a2.style.display = 'block';
+        b1.classList.remove('active');
+        b2.classList.add('active');
+      }
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    }
+
+    function changeFontSize(delta) {
+      currentSize = Math.min(22, Math.max(14, currentSize + delta));
+      document.documentElement.style.setProperty('--base-size', currentSize + 'px');
+    }
+
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      ['parchment', 'light', 'night'].forEach(t => {
+        const el = document.getElementById('theme-' + t);
+        if (el) el.classList.toggle('active', t === theme);
+      });
+    }
+
+    function fallbackImg(img, label) {
+      img.onerror = null;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3b2621"/>
+            <stop offset="100%" stop-color="#6b303a"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="600" fill="url(#g)"/>
+        <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#f5e9d6" font-family="Georgia, serif" font-size="38" font-weight="bold">${label}</text>
+        <text x="50%" y="57%" dominant-baseline="middle" text-anchor="middle" fill="#d4aa5d" font-family="Georgia, serif" font-size="20" font-style="italic">Tạp chí Hồn Việt — Văn học sau 1975</text>
+      </svg>`;
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('reading-progress').style.width = pct + '%';
+
+      const btt = document.getElementById('back-to-top');
+      btt.classList.toggle('show', scrollTop > 400);
+    });
+  </script>
+</body>
+
+</html>
